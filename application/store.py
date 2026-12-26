@@ -1,0 +1,98 @@
+import json
+import sys
+import threading
+from pathlib import Path
+
+from rdflib import RDF, Graph, Namespace
+
+from application import reports_cache
+from application.cim_profile.cim_profile import CIMProfile
+from application.difference_model import MD, DifferenceModel
+
+BASE_URI = "http://example.org/model"
+
+if getattr(sys, "frozen", False):
+    STORAGE = Path(sys.executable).parent / "storage"
+else:
+    STORAGE = Path(__file__).parent.parent / "storage"
+MODEL_FILE = STORAGE / "model.nt"
+PROFILE_FILE = STORAGE / "profile.rdf"
+HISTORY_FILE = STORAGE / "history.json"
+SHAPES_FILE = STORAGE / "shapes.ttl"
+DIFFERENCES = STORAGE / "differences"
+
+profile = CIMProfile()
+graph = Graph()
+history: list[dict] = []
+shapes = Graph()
+lock = threading.RLock()
+
+
+def changed() -> None:
+    with lock:
+        reports_cache.clear()
+
+
+def version() -> str | None:
+    if history:
+        return history[-1]["id"]
+    full_model = graph.value(predicate=RDF.type, object=Namespace(MD).FullModel)
+    if full_model is None:
+        return None
+    return str(full_model)
+
+
+def save_model() -> None:
+    STORAGE.mkdir(exist_ok=True)
+    graph.serialize(MODEL_FILE, format="nt", encoding="utf-8")
+
+
+def save_profile() -> None:
+    STORAGE.mkdir(exist_ok=True)
+    profile.graph.serialize(PROFILE_FILE, format="xml", encoding="utf-8")
+
+
+def save_shapes() -> None:
+    STORAGE.mkdir(exist_ok=True)
+    shapes.serialize(SHAPES_FILE, format="turtle", encoding="utf-8")
+
+
+def save_history(new_history: list[dict]) -> None:
+    STORAGE.mkdir(exist_ok=True)
+    temp_file = HISTORY_FILE.with_suffix(".tmp")
+    temp_file.write_text(json.dumps(new_history, indent=2), encoding="utf-8")
+    temp_file.replace(HISTORY_FILE)
+
+
+def save_difference(content: bytes) -> str:
+    DIFFERENCES.mkdir(parents=True, exist_ok=True)
+    path = DIFFERENCES / f"{len(history) + 1:03d}.xml"
+    path.write_bytes(content)
+    return path.relative_to(STORAGE).as_posix()
+
+
+def load_difference(file) -> DifferenceModel:
+    model = DifferenceModel()
+    model.load(file, BASE_URI)
+    for statements in [model.preconditions, model.forward, model.reverse]:
+        profile.apply_datatypes(statements)
+    return model
+
+
+def restore() -> None:
+    global graph, history, shapes
+    if SHAPES_FILE.exists():
+        shapes = Graph().parse(SHAPES_FILE, format="turtle")
+    if MODEL_FILE.exists():
+        graph = Graph().parse(MODEL_FILE, format="nt")
+        graph.bind("m", BASE_URI + "#")
+    if PROFILE_FILE.exists():
+        profile.load([str(PROFILE_FILE)])
+        profile.apply_datatypes(graph)
+    if HISTORY_FILE.exists():
+        history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+    for entry in history:
+        load_difference(STORAGE / entry["file"]).apply_forward(graph)
+
+
+restore()

@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:cims="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:cim="http://iec.ch/TC57/CIM100#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer.highSideMinOperatingU">
+    <rdfs:label>highSideMinOperatingU</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Voltage"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#IdentifiedObject.mRID">
+    <rdfs:label>mRID</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#IdentifiedObject"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#String"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Equipment.aggregate">
+    <rdfs:label>aggregate</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Equipment"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Reactance.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Reactance"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.ratedS">
+    <rdfs:label>ratedS</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#ApparentPower"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.b">
+    <rdfs:label>b</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Susceptance"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.x0">
+    <rdfs:label>x0</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Reactance"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.controlEnabled">
+    <rdfs:label>controlEnabled</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer.beforeShCircuitHighestOperatingCurrent">
+    <rdfs:label>beforeShCircuitHighestOperatingCurrent</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#CurrentFlow"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.b0">
+    <rdfs:label>b0</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Susceptance"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Susceptance.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Susceptance"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <cim:WindingConnection rdf:about="http://iec.ch/TC57/CIM100#WindingConnection.I">
+    <rdfs:label>I</rdfs:label>
+  </cim:WindingConnection>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer.operationalValuesConsidered">
+    <rdfs:label>operationalValuesConsidered</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#CurrentFlow.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#CurrentFlow"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Equipment.networkAnalysisEnabled">
+    <rdfs:label>networkAnalysisEnabled</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Equipment"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Voltage.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Voltage"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.ABCN">
+    <rdfs:label>ABCN</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Terminal.phases">
+    <rdfs:label>phases</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Terminal"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.AB">
+    <rdfs:label>AB</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#ApparentPower.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#ApparentPower"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Resistance.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Resistance"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.g0">
+    <rdfs:label>g0</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Conductance"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PerCent.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PerCent"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.neutralU">
+    <rdfs:label>neutralU</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Voltage"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#IdentifiedObject.name">
+    <rdfs:label>name</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#IdentifiedObject"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#String"/>
+  </rdf:Property>
+  <cim:WindingConnection rdf:about="http://iec.ch/TC57/CIM100#WindingConnection.Y">
+    <rdfs:label>Y</rdfs:label>
+  </cim:WindingConnection>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Seconds.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Seconds"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#ACDCTerminal.sequenceNumber">
+    <rdfs:label>sequenceNumber</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#ACDCTerminal"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Integer"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.g">
+    <rdfs:label>g</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Conductance"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.ABC">
+    <rdfs:label>ABC</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.r">
+    <rdfs:label>r</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Resistance"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.BN">
+    <rdfs:label>BN</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer.beforeShortCircuitAnglePf">
+    <rdfs:label>beforeShortCircuitAnglePf</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#AngleDegrees"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer.vectorGroup">
+    <rdfs:label>vectorGroup</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#String"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.none">
+    <rdfs:label>none</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.s12N">
+    <rdfs:label>s12N</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.x">
+    <rdfs:label>x</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Reactance"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.highStep">
+    <rdfs:label>highStep</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Integer"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.ltcFlag">
+    <rdfs:label>ltcFlag</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.lowStep">
+    <rdfs:label>lowStep</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Integer"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer.isPartOfGeneratorUnit">
+    <rdfs:label>isPartOfGeneratorUnit</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.neutralStep">
+    <rdfs:label>neutralStep</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Integer"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Conductance.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Conductance"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#IdentifiedObject.description">
+    <rdfs:label>description</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#IdentifiedObject"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#String"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Equipment.inService">
+    <rdfs:label>inService</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Equipment"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.connectionKind">
+    <rdfs:label>connectionKind</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection"/>
+  </rdf:Property>
+  <cim:TransformerControlMode rdf:about="http://iec.ch/TC57/CIM100#TransformerControlMode.reactive">
+    <rdfs:label>reactive</rdfs:label>
+  </cim:TransformerControlMode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Equipment.normallyInService">
+    <rdfs:label>normallyInService</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Equipment"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.X">
+    <rdfs:label>X</rdfs:label>
+  </cim:PhaseCode>
+  <cim:WindingConnection rdf:about="http://iec.ch/TC57/CIM100#WindingConnection.Z">
+    <rdfs:label>Z</rdfs:label>
+  </cim:WindingConnection>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#IdentifiedObject.aliasName">
+    <rdfs:label>aliasName</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#IdentifiedObject"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#String"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.r0">
+    <rdfs:label>r0</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Resistance"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.initialDelay">
+    <rdfs:label>initialDelay</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Seconds"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer.beforeShCircuitHighestOperatingVoltage">
+    <rdfs:label>beforeShCircuitHighestOperatingVoltage</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Voltage"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#RatioTapChanger.tculControlMode">
+    <rdfs:label>tculControlMode</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#RatioTapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#TransformerControlMode"/>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#deprecated"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.ACN">
+    <rdfs:label>ACN</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.s2">
+    <rdfs:label>s2</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.subsequentDelay">
+    <rdfs:label>subsequentDelay</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Seconds"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.phaseAngleClock">
+    <rdfs:label>phaseAngleClock</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Integer"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.C">
+    <rdfs:label>C</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.N">
+    <rdfs:label>N</rdfs:label>
+  </cim:PhaseCode>
+  <cim:WindingConnection rdf:about="http://iec.ch/TC57/CIM100#WindingConnection.A">
+    <rdfs:label>A</rdfs:label>
+  </cim:WindingConnection>
+  <cim:TransformerControlMode rdf:about="http://iec.ch/TC57/CIM100#TransformerControlMode.volt">
+    <rdfs:label>volt</rdfs:label>
+  </cim:TransformerControlMode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.step">
+    <rdfs:label>step</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.XYN">
+    <rdfs:label>XYN</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.BC">
+    <rdfs:label>BC</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.ratedU">
+    <rdfs:label>ratedU</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Voltage"/>
+  </rdf:Property>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#ACDCTerminal.connected">
+    <rdfs:label>connected</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#ACDCTerminal"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Boolean"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.s1N">
+    <rdfs:label>s1N</rdfs:label>
+  </cim:PhaseCode>
+  <cim:WindingConnection rdf:about="http://iec.ch/TC57/CIM100#WindingConnection.Zn">
+    <rdfs:label>Zn</rdfs:label>
+  </cim:WindingConnection>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TapChanger.normalStep">
+    <rdfs:label>normalStep</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Integer"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.s1">
+    <rdfs:label>s1</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.XN">
+    <rdfs:label>XN</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.BCN">
+    <rdfs:label>BCN</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.B">
+    <rdfs:label>B</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.CN">
+    <rdfs:label>CN</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#AngleDegrees.value">
+    <rdfs:label>value</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#AngleDegrees"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#Float"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.A">
+    <rdfs:label>A</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.XY">
+    <rdfs:label>XY</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.ABN">
+    <rdfs:label>ABN</rdfs:label>
+  </cim:PhaseCode>
+  <cim:WindingConnection rdf:about="http://iec.ch/TC57/CIM100#WindingConnection.Yn">
+    <rdfs:label>Yn</rdfs:label>
+  </cim:WindingConnection>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#RatioTapChanger.stepVoltageIncrement">
+    <rdfs:label>stepVoltageIncrement</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#RatioTapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <cims:dataType rdf:resource="http://iec.ch/TC57/CIM100#PerCent"/>
+  </rdf:Property>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.AN">
+    <rdfs:label>AN</rdfs:label>
+  </cim:PhaseCode>
+  <cim:WindingConnection rdf:about="http://iec.ch/TC57/CIM100#WindingConnection.D">
+    <rdfs:label>D</rdfs:label>
+  </cim:WindingConnection>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.s2N">
+    <rdfs:label>s2N</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.AC">
+    <rdfs:label>AC</rdfs:label>
+  </cim:PhaseCode>
+  <cim:PhaseCode rdf:about="http://iec.ch/TC57/CIM100#PhaseCode.s12">
+    <rdfs:label>s12</rdfs:label>
+  </cim:PhaseCode>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Terminal.ConductingEquipment">
+    <rdfs:label>ConductingEquipment</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Terminal"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:1"/>
+    <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#ConductingEquipment"/>
+    <cims:inverseRoleName>
+      <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#ConductingEquipment.Terminals">
+        <rdfs:label>Terminals</rdfs:label>
+        <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#ConductingEquipment"/>
+        <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..n"/>
+        <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#Terminal"/>
+        <cims:inverseRoleName rdf:resource="http://iec.ch/TC57/CIM100#Terminal.ConductingEquipment"/>
+      </rdf:Property>
+    </cims:inverseRoleName>
+  </rdf:Property>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Float">
+    <rdfs:label>Float</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#Primitive"/>
+  </rdfs:Class>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd.PowerTransformer">
+    <rdfs:label>PowerTransformer</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+    <cims:inverseRoleName>
+      <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer.PowerTransformerEnd">
+        <rdfs:label>PowerTransformerEnd</rdfs:label>
+        <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformer"/>
+        <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..n"/>
+        <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd"/>
+        <cims:inverseRoleName rdf:resource="http://iec.ch/TC57/CIM100#PowerTransformerEnd.PowerTransformer"/>
+      </rdf:Property>
+    </cims:inverseRoleName>
+  </rdf:Property>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#PowerSystemResource">
+    <rdfs:label>PowerSystemResource</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#abstract"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#IdentifiedObject"/>
+  </rdfs:Class>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#RatioTapChanger.TransformerEnd">
+    <rdfs:label>TransformerEnd</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#RatioTapChanger"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:1"/>
+    <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#TransformerEnd"/>
+    <cims:inverseRoleName>
+      <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TransformerEnd.RatioTapChanger">
+        <rdfs:label>RatioTapChanger</rdfs:label>
+        <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TransformerEnd"/>
+        <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+        <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#RatioTapChanger"/>
+        <cims:inverseRoleName rdf:resource="http://iec.ch/TC57/CIM100#RatioTapChanger.TransformerEnd"/>
+      </rdf:Property>
+    </cims:inverseRoleName>
+  </rdf:Property>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#PhaseCode">
+    <rdfs:label>PhaseCode</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#enumeration"/>
+  </rdfs:Class>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#ConnectivityNode.Terminals">
+    <rdfs:label>Terminals</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#ConnectivityNode"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..n"/>
+    <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#Terminal"/>
+    <cims:inverseRoleName>
+      <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Terminal.ConnectivityNode">
+        <rdfs:label>ConnectivityNode</rdfs:label>
+        <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Terminal"/>
+        <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+        <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#ConnectivityNode"/>
+        <cims:inverseRoleName rdf:resource="http://iec.ch/TC57/CIM100#ConnectivityNode.Terminals"/>
+      </rdf:Property>
+    </cims:inverseRoleName>
+  </rdf:Property>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#WindingConnection">
+    <rdfs:label>WindingConnection</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#enumeration"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Boolean">
+    <rdfs:label>Boolean</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#Primitive"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#TransformerEnd">
+    <rdfs:label>TransformerEnd</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#abstract"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#IdentifiedObject"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#ConnectivityNode">
+    <rdfs:label>ConnectivityNode</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#concrete"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#IdentifiedObject"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#RatioTapChanger">
+    <rdfs:label>RatioTapChanger</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#concrete"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#TapChanger"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Equipment">
+    <rdfs:label>Equipment</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#abstract"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#PowerSystemResource"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#ACDCTerminal">
+    <rdfs:label>ACDCTerminal</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#abstract"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#IdentifiedObject"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Susceptance">
+    <rdfs:label>Susceptance</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Conductance">
+    <rdfs:label>Conductance</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#CurrentFlow">
+    <rdfs:label>CurrentFlow</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#IdentifiedObject">
+    <rdfs:label>IdentifiedObject</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#abstract"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#AngleDegrees">
+    <rdfs:label>AngleDegrees</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#PerCent">
+    <rdfs:label>PerCent</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#PowerTransformerEnd">
+    <rdfs:label>PowerTransformerEnd</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#concrete"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#TransformerEnd"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#ApparentPower">
+    <rdfs:label>ApparentPower</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Terminal">
+    <rdfs:label>Terminal</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#concrete"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#ACDCTerminal"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Voltage">
+    <rdfs:label>Voltage</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#PowerTransformer">
+    <rdfs:label>PowerTransformer</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#concrete"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#ConductingEquipment"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Seconds">
+    <rdfs:label>Seconds</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#TransformerEnd.Terminal">
+    <rdfs:label>Terminal</rdfs:label>
+    <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#TransformerEnd"/>
+    <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..1"/>
+    <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#Terminal"/>
+    <cims:inverseRoleName>
+      <rdf:Property rdf:about="http://iec.ch/TC57/CIM100#Terminal.TransformerEnd">
+        <rdfs:label>TransformerEnd</rdfs:label>
+        <rdfs:domain rdf:resource="http://iec.ch/TC57/CIM100#Terminal"/>
+        <cims:multiplicity rdf:resource="http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#M:0..n"/>
+        <rdfs:range rdf:resource="http://iec.ch/TC57/CIM100#TransformerEnd"/>
+        <cims:inverseRoleName rdf:resource="http://iec.ch/TC57/CIM100#TransformerEnd.Terminal"/>
+      </rdf:Property>
+    </cims:inverseRoleName>
+  </rdf:Property>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#ConductingEquipment">
+    <rdfs:label>ConductingEquipment</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#abstract"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#Equipment"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#TransformerControlMode">
+    <rdfs:label>TransformerControlMode</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#enumeration"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Reactance">
+    <rdfs:label>Reactance</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#TapChanger">
+    <rdfs:label>TapChanger</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#abstract"/>
+    <rdfs:subClassOf rdf:resource="http://iec.ch/TC57/CIM100#PowerSystemResource"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Resistance">
+    <rdfs:label>Resistance</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#CIMDatatype"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#Integer">
+    <rdfs:label>Integer</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#Primitive"/>
+  </rdfs:Class>
+  <rdfs:Class rdf:about="http://iec.ch/TC57/CIM100#String">
+    <rdfs:label>String</rdfs:label>
+    <cims:stereotype rdf:resource="http://iec.ch/TC57/NonStandard/UML#Primitive"/>
+  </rdfs:Class>
+</rdf:RDF>

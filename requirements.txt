@@ -1,0 +1,4 @@
+flask
+apiflask
+rdflib
+pyshacl
