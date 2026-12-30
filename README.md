@@ -1,8 +1,8 @@
-# MPPM – FTN_6 (faza 1)
+# MPPM – FTN_6 (faza 2)
 
 Predmet: Modeli podataka u pametnim mrežama, 2026/27.
 
-Ovo je prva faza (približno 30% funkcionalnog obima rada, **ne zvaničan obračun bodova**), napravljena nad dostavljenim početnim Python projektom. Zadržana je originalna struktura: API rute, servisni sloj, RDF graf i perzistencija. Nisu dovršavani kasniji zadaci.
+Ovo je druga faza (približno 50% planiranog obima rada, **ne zvaničan obračun bodova**). Nastavlja se direktno na prethodnu verziju od 30%. Zadržana je originalna struktura: API rute, servisni sloj, RDF graf i perzistencija. U fazi 2 implementirane su četiri GDA metode i SPARQL servis.
 
 ## Tema i profil
 
@@ -43,7 +43,9 @@ Primer: svaki Terminal referiše svoj ConductingEquipment (ovde PowerTransformer
 - Izvoz svih pet formata: CIMXML, Turtle, N-Triples, TriG i N-Quads.
 - Čuvanje grafa i profila na disku, reset verzija/istorije pri učitavanju novog punog modela i invalidacija keša.
 - Testni podaci: ukupno 28 mrežnih resursa (391 RDF trojka, uključujući metapodatke FullModel).
-- Pet automatizovanih testova za ovu fazu.
+- Četiri GDA metode: GetValues, GetExtentValues, GetRelatedValues i GetDescendentValues.
+- SPARQL SELECT/ASK nad lokalnim RDF grafom i paginacija rezultata.
+- Ukupno 14 automatizovanih testova (5 iz faze 1 i 9 iz faze 2).
 
 ## Pokretanje na Windows-u
 
@@ -79,6 +81,63 @@ Otvoriti Swagger UI: http://127.0.0.1:5000/docs
 
 Učitani profil i model čuvaju se u lokalnom direktorijumu `storage/`, koji se pravi automatski. Novo učitavanje celog modela zamenjuje prethodni model. Aplikacija pri ponovnom pokretanju čita sačuvano stanje.
 
+## Demonstracija faze 2 kroz Swagger
+
+Najpre učitaj RDFS profil i CIMXML model kao u fazi 1.
+
+| GDA metoda | HTTP zahtev | Očekivani rezultat |
+| --- | --- | --- |
+| GetValues | GET /resources/PT_1 | jedan PowerTransformer sa atributima i vezama |
+| GetExtentValues | GET /resources/PT_1/extent | sva 4 transformatora istog konkretnog tipa |
+| GetExtentValues po klasi | GET /resources/Terminal/extent | svih 8 terminala |
+| GetRelatedValues | GET /resources/PT_1/related | dva namotaja i dva terminala |
+| GetDescendentValues | GET /resources/descendent-values | resursi do kojih vodi zadati put |
+
+Svaki opis resursa ima ključeve `uid`, `type`, `attributes`, `associations` i `enumerations`. Za asocijacije višestrukog kardinaliteta rezultat je lista, a za obične jednostruke veze jedna vrednost. Prazna svojstva se ne dodaju u mapu. Ako je veza u CIMXML-u zapisana samo sa jedne strane, inverzna se dobija iz CIM profila bez menjanja RDF grafa. Nepostojeći UID vraća 404 kod prve tri metode. U GetExtentValues može se navesti i naziv CIM klase; tada se uključuju njene izvedene klase.
+
+### GetDescendentValues
+
+U Swagger-u popuni:
+
+- sources: `PT_1`
+- path: `ConductingEquipment.Terminals`, zatim `Terminal.ConnectivityNode`
+- tail: prazno
+- properties: `IdentifiedObject.name`
+
+Rezultat: dva čvora, CN_1 i CN_2, samo sa izabranim atributom (UID i tip su uvek prisutni). Za višestruke parametre koristi ponovljene vrednosti:
+
+```text
+GET /resources/descendent-values?sources=PT_1&path=ConductingEquipment.Terminals&path=Terminal.ConnectivityNode&properties=IdentifiedObject.name
+```
+
+`path` je uređen niz koraka; poštuju se oba smera asocijacije. `tail` je skup veza koje se prate rekurzivno od kraja putanje. Skup posećenih resursa sprečava beskonačnu petlju. Sa praznim `properties` vraćaju se sva pronađena svojstva. Nepostojeći izvori se preskaču.
+
+### SPARQL
+
+U Swagger-u otvori `POST /sparql`, postavi limit i offset, pa u JSON telo unesi:
+
+```json
+{
+  "query": "SELECT ?id ?name WHERE { ?id a cim:PowerTransformer ; cim:IdentifiedObject.name ?name . } ORDER BY ?id"
+}
+```
+
+API automatski poznaje prefikse cim, m, rdf, rdfs, owl, xsd, md i dm; moguće je koristiti i eksplicitne PREFIX deklaracije.
+
+- `limit=2&offset=0`: prva dva transformatora.
+- `limit=2&offset=2`: sledeća dva transformatora.
+- ASK: `ASK { m:PT_1 a cim:PowerTransformer }` vraća true.
+- Dodatni primeri su u `fixtures/queries/`.
+
+Rezultat se vraća u standardnom SPARQL Results JSON formatu; URI reference, datatipovi i odsutne OPTIONAL vrednosti ostaju očuvani. Paginacija se primenjuje na rezultat upita (posle njegovog LIMIT/OFFSET, ako postoje). Za stabilan redosled između stranica koristiti ORDER BY. API je namenjen SELECT i ASK upitima nad učitanim grafom: UPDATE, CONSTRUCT, DESCRIBE, SERVICE i FROM nisu podržani na ovoj ruti. SPARQL ne menja mrežu; izvedene/inverzne veze GDA servisa nisu dodatne RDF trojke u grafu.
+
+### Fajlovi dodati/izmenjeni u fazi 2
+
+- `application/services/resource_service.py` – GDA implementacija.
+- `application/services/sparql_service.py` – lokalni SPARQL i paginacija.
+- `tests/test_phase2.py` – novi testovi ruta i graničnih slučajeva.
+- `fixtures/queries/` – primeri SPARQL upita.
+
 ## Kako prolazi zahtev kroz kod
 
 `POST /data` → `api/routes/data_routes.py` → `application/services/data_service.py` → parsiranje u privremeni RDF graf → tipizacija i provera profila → `application/store.py` → JSON odgovor.
@@ -98,15 +157,13 @@ Iz istog direktorijuma:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Testira se rad profila, šablona, svih izvoza i povratnog učitavanja Turtle/N-Triples, odbijanje pogrešnog modela, opstajanje prethodnih podataka, i ponovno učitavanje sa diska. Testovi koriste privremene direktorijume pa ne brišu stvarne podatke korisnika.
+Testiraju se sve funkcionalnosti prethodne faze, četiri GDA metode, filtriranje svojstava, ciklusi pri obilasku grafa, SPARQL SELECT/ASK, paginacija, i odbijanje nevalidnih i eksternih upita. Testovi koriste privremene direktorijume pa ne brišu stvarne podatke korisnika.
 
 Testirano na Python 3.12 uz Flask 3.1.3, APIFlask 3.1.3, RDFLib 7.6.0 i pySHACL 0.40.2. Postoje upozorenja o zastarelim internim RDFLib metodama u bibliotekama za TriG/N-Quads; ne blokiraju izvoz niti testove.
 
-## Ostaje za fazu 2 i 3
+## Ostaje za narednu fazu
 
 - zvaničan Schema Composer eksport i verifikacija konačnog profila;
-- četiri GDA metode i odabir vraćenih svojstava u DescendentValues;
-- SPARQL servis;
 - tri predefinisana izveštaja, finalizacija keširanja i paginacije;
 - SHACL oblici i validacija;
 - primeri ispravnog i neispravnog modela razlika, primena, istorija i reverse;

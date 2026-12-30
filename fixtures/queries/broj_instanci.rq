@@ -1,0 +1,8 @@
+PREFIX cim: <http://iec.ch/TC57/CIM100#>
+SELECT ?type (COUNT(?id) AS ?count)
+WHERE {
+    ?id a ?type .
+    FILTER(STRSTARTS(STR(?type), STR(cim:)))
+}
+GROUP BY ?type
+ORDER BY ?type

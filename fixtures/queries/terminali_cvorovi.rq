@@ -1,0 +1,8 @@
+PREFIX cim: <http://iec.ch/TC57/CIM100#>
+SELECT ?transformer ?terminal ?node
+WHERE {
+    ?terminal a cim:Terminal ;
+              cim:Terminal.ConductingEquipment ?transformer ;
+              cim:Terminal.ConnectivityNode ?node .
+}
+ORDER BY ?transformer ?terminal

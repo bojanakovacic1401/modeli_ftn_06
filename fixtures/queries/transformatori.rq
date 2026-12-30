@@ -1,0 +1,7 @@
+PREFIX cim: <http://iec.ch/TC57/CIM100#>
+SELECT ?id ?name
+WHERE {
+    ?id a cim:PowerTransformer ;
+        cim:IdentifiedObject.name ?name .
+}
+ORDER BY ?id

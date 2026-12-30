@@ -1,0 +1,5 @@
+PREFIX cim: <http://iec.ch/TC57/CIM100#>
+PREFIX m: <http://example.org/model#>
+ASK {
+    m:PT_1 a cim:PowerTransformer .
+}
