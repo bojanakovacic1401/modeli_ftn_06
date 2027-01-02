@@ -1,4 +1,7 @@
-import sys
+from pathlib import Path
+from flask import render_template
+from application import store
+from application.services import data_service, profile_service, validation_service, dashboard_service
 
 from apiflask import APIFlask
 
@@ -24,9 +27,25 @@ def create_app() -> APIFlask:
     app.register_blueprint(validation_bp)
     app.register_blueprint(sparql_bp)
     app.register_blueprint(report_bp)
+    @app.get("/")
+    def dashboard():
+        return render_template("dashboard.html")
+
+    @app.get("/ui/state")
+    def dashboard_state():
+        return dashboard_service.state()
+
+    @app.post("/ui/demo")
+    def load_demo():
+        fixtures = Path(__file__).resolve().parent / "fixtures"
+        with store.lock:
+            profile_service.upload_profile((fixtures / "FTN_6.rdf").read_bytes())
+            data_service.upload_data("FTN_6-model.xml", (fixtures / "FTN_6-model.xml").read_bytes())
+            validation_service.upload_shapes((fixtures / "FTN_6-shapes.ttl").read_bytes())
+        return dashboard_service.state()
+
     return app
 
 
 if __name__ == "__main__":
-    frozen = getattr(sys, "frozen", False)
-    create_app().run(debug=not frozen)
+    create_app().run(host="127.0.0.1", debug=False)

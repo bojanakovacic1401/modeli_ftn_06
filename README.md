@@ -1,58 +1,48 @@
-# MPPM – FTN_6 (faza 3)
+# Modeli podataka u pametnim mrežama · FTN 06
 
-Predmet: Modeli podataka u pametnim mrežama, 2026/27.
+**CIM/RDF servis za modelovanje, upite, validaciju i verzionisanje elektroenergetske mreže.**
 
-Ovo je treća faza (približno 70% planiranog obima rada, **ne zvaničan obračun bodova**). Nastavlja se direktno na verziju od 50% i uključuje sve funkcionalnosti prethodnih faza. U fazi 3 dodati su predefinisani SPARQL izveštaji, keširanje i SHACL validacija.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![APIFlask](https://img.shields.io/badge/APIFlask-REST-176D70?style=flat-square)
+![RDFLib](https://img.shields.io/badge/RDFLib-RDF%20%2F%20SPARQL-6D578B?style=flat-square)
+![SHACL](https://img.shields.io/badge/SHACL-validacija-087C78?style=flat-square)
+![Testovi](https://img.shields.io/badge/testovi-37%20prolazi-2E8540?style=flat-square)
 
-## Tema i profil
+Fakultet tehničkih nauka, Univerzitet u Novom Sadu · Primenjeno softversko inženjerstvo · Tema **FTN_6** · 2026/27.
 
-Iz dostavljenog `MPPM_projekti.eap` identifikovan je dijagram `MPPM_Projects → FTN_6` (Diagram_ID 11082). Profil predstavlja energetske transformatore sa terminalima, priključnim čvorovima, namotajima i regulatorima odnosa.
+## O projektu
 
-Model ima 12 domenskih klasa. Kao konkretne klase u ovom profilu odabrane su pet završnih klasa u hijerarhiji:
+Aplikacija učitava CIM profil i konkretan model mreže, predstavlja podatke RDF grafom, omogućava pristup resursima i SPARQL upite, proverava usklađenost sa SHACL pravilima i primenjuje verzionisane promene kroz CIMXML Difference Model. Podaci, pravila i istorija ostaju sačuvani između pokretanja.
 
-| Klasa | Broj instanci u testnom modelu |
-| --- | ---: |
-| ConnectivityNode | 4 |
-| Terminal | 8 |
-| PowerTransformer | 4 |
-| PowerTransformerEnd | 8 |
-| RatioTapChanger | 4 |
+![Topologija transformatora PT_1, generisana iz demonstracionog CIMXML modela](docs/images/topology.png)
 
-Bazne klase u profilu su IdentifiedObject, PowerSystemResource, Equipment, ConductingEquipment, ACDCTerminal, TransformerEnd i TapChanger. Uključeno je 42 prikazana atributa, pet parova asocijacija, odgovarajući primitivni i numerički CIM tipovi, i enumeracije PhaseCode, WindingConnection i TransformerControlMode. Sedam atributa TransformerEnd skriveno je u prikazu FTN_6 (AttPub=0), pa nisu uključeni u ovaj profil. Nasleđivanje i asocijacije te klase jesu uključeni.
+*Prikaz stvarnih asocijacija prvog transformatora iz priloženog testnog modela. Strelice su RDF reference, a ne smer toka energije.*
 
-### Asocijacije iz dijagrama
+| Model | Vrednost |
+| :--- | ---: |
+| Konkretne CIM klase | 5 |
+| Mrežni resursi | 28 |
+| RDF trojke (sa metapodacima) | 391 |
+| Transformatori | 4 |
+| Automatizovani testovi | 37 |
 
-| Prva klasa | Druga klasa | Kardinalitet prve | Kardinalitet druge |
-| --- | --- | --- | --- |
-| PowerTransformer | PowerTransformerEnd | 0..1 | 0..* |
-| TransformerEnd | RatioTapChanger | 1 | 0..1 |
-| TransformerEnd | Terminal | 0..* | 0..1 |
-| Terminal | ConnectivityNode | 0..* | 0..1 |
-| Terminal | ConductingEquipment | 0..* | 1 |
+## Funkcionalnosti
 
-Primer: svaki Terminal referiše svoj ConductingEquipment (ovde PowerTransformer); svaki RatioTapChanger referiše TransformerEnd (ovde PowerTransformerEnd). Veze se zapisuju kao RDF URI reference. Krajevi transformatora su upareni sa terminalima i čvorovima; svaka od četiri jedinice ima po dva namotaja i jedan regulator.
+- **CIM/RDFS:** učitavanje i izvoz profila, generisanje CIMXML šablona i provera usklađenosti modela.
+- **RDF graf:** učitavanje CIMXML, Turtle i N-Triples formata; izvoz i u TriG i N-Quads.
+- **GDA:** GetValues, GetExtentValues, GetRelatedValues i GetDescendentValues, sa direktnim i inverznim asocijacijama.
+- **SPARQL:** SELECT/ASK i paginacija; tri predefinisana izveštaja sa keširanjem po verziji.
+- **SHACL:** validacija podataka, kardinaliteta, tipova, enumeracija i domenskih pravila.
+- **Difference Model:** pregled bez izmena, preduslovi, kontrola verzije, primena i poništavanje poslednje promene.
+- **Istorija:** perzistencija osnovnog modela, originalnih fajlova promena i istorije aktivnog lanca verzija.
+- **Web interfejs:** prikaz topologije, izbor resursa, izveštaji, promene, istorija, SPARQL i izvoz.
+- **Distribucija:** PyInstaller build skripta i GitHub Actions workflow za Windows izvršni fajl.
 
-**Napomena o Schema Composer-u:** `fixtures/FTN_6.rdf` je radni RDFS profil napravljen direktno prema stvarnom dijagramu iz EAP baze, a nije zvaničan eksport iz Enterprise Architect Schema Composer-a. Za finalnu predaju treba ponoviti izbor tih klasa, atributa i asocijacija u Schema Composer-u i proveriti/izvesti zvaničan profil. Izbor konkretnih klasa je odluka za ovu fazu; proveriti ga u svom EA profilu. Sintetičke inženjerske vrednosti u modelu služe demonstraciji strukture, ne projektovanju realne električne mreže.
+## Pokretanje
 
-## Šta je urađeno
+Zahtev: Python 3.12. Sačuvaj projekat lokalno i u VS Code terminalu otvori direktorijum koji sadrži `app.py`.
 
-- Učitavanje i izvoz RDFS profila.
-- Generisanje CIMXML šablona po konkretnoj klasi (sa ili bez tipiziranih literala).
-- Učitavanje CIMXML (`.xml`, `.rdf`, `.cimxml`), Turtle (`.ttl`) i N-Triples (`.nt`).
-- Provera usklađenosti učitanog modela sa profilom; neispravan model ne menja prethodni graf.
-- Izvoz svih pet formata: CIMXML, Turtle, N-Triples, TriG i N-Quads.
-- Čuvanje grafa i profila na disku, reset verzija/istorije pri učitavanju novog punog modela i invalidacija keša.
-- Testni podaci: ukupno 28 mrežnih resursa (391 RDF trojka, uključujući metapodatke FullModel).
-- Četiri GDA metode: GetValues, GetExtentValues, GetRelatedValues i GetDescendentValues.
-- SPARQL SELECT/ASK nad lokalnim RDF grafom i paginacija rezultata.
-- Tri predefinisana SPARQL izveštaja, paginacija i keširanje po verziji modela.
-- SHACL pravila za svih pet konkretnih klasa, privremena validacija i trajno čuvanje oblika.
-- Primer ispravnog i neispravnog modela za demonstraciju SHACL-a.
-- Ukupno 24 automatizovana testa (5 iz faze 1, 9 iz faze 2 i 10 iz faze 3).
-
-## Pokretanje na Windows-u
-
-Raspakuj ZIP, otvori PowerShell u direktorijumu koji sadrži `app.py` i pokreni:
+**Windows / PowerShell**
 
 ```powershell
 py -m venv .venv
@@ -60,9 +50,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-Ako komanda `py` nije dostupna, koristi `python` umesto `py`.
-
-Za Linux/macOS:
+**Linux / macOS**
 
 ```bash
 python3 -m venv .venv
@@ -70,54 +58,71 @@ python3 -m venv .venv
 .venv/bin/python app.py
 ```
 
-Otvoriti Swagger UI: http://127.0.0.1:5000/docs
+| Prikaz | Adresa |
+| :--- | :--- |
+| Web aplikacija | [127.0.0.1:5000](http://127.0.0.1:5000/) |
+| Swagger UI | [127.0.0.1:5000/docs](http://127.0.0.1:5000/docs) |
+| Health check | [127.0.0.1:5000/health](http://127.0.0.1:5000/health) |
 
-## Demonstracija faze 1 kroz Swagger
+Klikni **Učitaj demo model** u web aplikaciji. Automatski će se učitati priloženi RDFS profil, CIMXML model i SHACL pravila. Aplikacija radi lokalno; podaci se ne šalju eksternim servisima. Swagger UI može zahtevati pristup CDN-u za svoje statičke resurse.
 
-1. `GET /health` — proveri da li API radi.
-2. `POST /profiles` — priloži `fixtures/FTN_6.rdf`. Očekuje se 5 konkretnih klasa; polje `classes` uključuje i tipove.
-3. `GET /profiles` — vrati učitani RDFS.
-4. `GET /profiles/snippets?use_types=true` — preuzmi CIMXML šablon. Uporedi rezultat sa `fixtures/FTN_6-snippets.xml`. Kada se koristi šablon, prazne opcione vrednosti treba popuniti ili izostaviti; šablon sam nije kompletan model.
-5. `POST /data` — priloži `fixtures/FTN_6-model.xml`; očekuje se uspešno učitavanje, 391 trojka i prazna lista upozorenja.
-6. Proveri izvoz na `GET /data/xml`, `GET /data/ttl`, `GET /data/nt`, `GET /data/trig`, `GET /data/nq`. Za TriG i N-Quads koristi se imenovani graf `http://example.org/model`.
-7. Preuzeti Turtle ili N-Triples ponovo učitaj kroz `POST /data`.
+## Tema FTN_6
 
-Učitani profil i model čuvaju se u lokalnom direktorijumu `storage/`, koji se pravi automatski. Novo učitavanje celog modela zamenjuje prethodni model. Aplikacija pri ponovnom pokretanju čita sačuvano stanje.
+Model predstavlja četiri dvonamotajna energetska transformatora povezana sa priključnim čvorovima.
 
-## Demonstracija faze 2 kroz Swagger
+| Konkretna CIM klasa | Uloga | Instanci |
+| :--- | :--- | ---: |
+| ConnectivityNode | Priključni čvor / sabirnica | 4 |
+| Terminal | Priključak opreme | 8 |
+| PowerTransformer | Energetski transformator | 4 |
+| PowerTransformerEnd | Kraj / namotaj transformatora | 8 |
+| RatioTapChanger | Regulator odnosa transformacije | 4 |
 
-Najpre učitaj RDFS profil i CIMXML model kao u fazi 1.
+Radni profil obuhvata i sedam baznih domenskih klasa, nasleđivanje, 42 prikazana atributa, pet parova asocijacija i enumeracije PhaseCode, WindingConnection i TransformerControlMode. Model je zasnovan na dijagramu FTN_6 (Diagram_ID 11082) iz priloženog EAP projekta. Dodatni detalji o profilu i finalnom izvozu nalaze se u [uputstvu za profil](docs/SCHEMA_COMPOSER.md).
 
-| GDA metoda | HTTP zahtev | Očekivani rezultat |
-| --- | --- | --- |
-| GetValues | GET /resources/PT_1 | jedan PowerTransformer sa atributima i vezama |
-| GetExtentValues | GET /resources/PT_1/extent | sva 4 transformatora istog konkretnog tipa |
-| GetExtentValues po klasi | GET /resources/Terminal/extent | svih 8 terminala |
-| GetRelatedValues | GET /resources/PT_1/related | dva namotaja i dva terminala |
-| GetDescendentValues | GET /resources/descendent-values | resursi do kojih vodi zadati put |
+## Arhitektura
 
-Svaki opis resursa ima ključeve `uid`, `type`, `attributes`, `associations` i `enumerations`. Za asocijacije višestrukog kardinaliteta rezultat je lista, a za obične jednostruke veze jedna vrednost. Prazna svojstva se ne dodaju u mapu. Ako je veza u CIMXML-u zapisana samo sa jedne strane, inverzna se dobija iz CIM profila bez menjanja RDF grafa. Nepostojeći UID vraća 404 kod prve tri metode. U GetExtentValues može se navesti i naziv CIM klase; tada se uključuju njene izvedene klase.
-
-### GetDescendentValues
-
-U Swagger-u popuni:
-
-- sources: `PT_1`
-- path: `ConductingEquipment.Terminals`, zatim `Terminal.ConnectivityNode`
-- tail: prazno
-- properties: `IdentifiedObject.name`
-
-Rezultat: dva čvora, CN_1 i CN_2, samo sa izabranim atributom (UID i tip su uvek prisutni). Za višestruke parametre koristi ponovljene vrednosti:
-
-```text
-GET /resources/descendent-values?sources=PT_1&path=ConductingEquipment.Terminals&path=Terminal.ConnectivityNode&properties=IdentifiedObject.name
+```mermaid
+flowchart LR
+    A[Web UI / Swagger] --> B[APIFlask REST API]
+    B --> C[Servisni sloj]
+    C --> D[RDFLib graf]
+    C --> E[SHACL validacija]
+    C --> F[Difference Model]
+    F --> H[Istorija i verzije]
+    D --> G[(Lokalno skladište)]
+    H --> G
+    E --> D
 ```
 
-`path` je uređen niz koraka; poštuju se oba smera asocijacije. `tail` je skup veza koje se prate rekurzivno od kraja putanje. Skup posećenih resursa sprečava beskonačnu petlju. Sa praznim `properties` vraćaju se sva pronađena svojstva. Nepostojeći izvori se preskaču.
+Podaci se obrađuju u servisnom sloju, a rute ne menjaju graf neposredno. Promena se najpre primenjuje na privremenu kopiju grafa; tek nakon uspešne provere postaje aktivna verzija. Istorija se upisuje atomskom zamenom JSON datoteke, dok neizmenjeni osnovni model i originalni CIMXML fajlovi promena omogućavaju rekonstrukciju stanja.
 
-### SPARQL
+## REST API
 
-U Swagger-u otvori `POST /sparql`, postavi limit i offset, pa u JSON telo unesi:
+| Metoda | Ruta | Opis |
+| :--- | :--- | :--- |
+| GET | `/health` | Status aplikacije |
+| POST / GET | `/profiles` | Učitavanje / izvoz RDFS profila |
+| GET | `/profiles/snippets` | CIMXML šabloni po klasi |
+| POST | `/data` | Učitaj puni model |
+| GET | `/data/{format}` | Izvoz xml, ttl, nt, trig, nq |
+| GET | `/resources/{uid}` | GetValues |
+| GET | `/resources/{uid}/extent` | GetExtentValues |
+| GET | `/resources/{uid}/related` | GetRelatedValues |
+| GET | `/resources/descendent-values` | GetDescendentValues |
+| POST | `/sparql` | SELECT ili ASK upit |
+| GET | `/reports` | Lista izveštaja |
+| GET | `/reports/{name}` | Izveštaj sa paginacijom |
+| POST | `/validation` | Privremena SHACL validacija |
+| POST | `/validation/shapes` | Sačuvaj i primeni SHACL pravila |
+| POST | `/differences` | Proveri Difference Model bez izmene |
+| POST | `/differences/forward` | Primenjuje ispravnu promenu |
+| POST | `/differences/reverse` | Poništava poslednju promenu |
+| GET | `/history` | Paginirana istorija aktivnih promena |
+
+Svi upload zahtevi koriste multipart/form-data sa poljem `file`. Izveštaji i istorija koriste `limit`, `offset` i zaglavlje `X-Total-Count`. Podržani su izveštaji `type-counts`, `duplicate-names` i `children-counts`.
+
+Primer SPARQL zahteva za `POST /sparql`:
 
 ```json
 {
@@ -125,97 +130,89 @@ U Swagger-u otvori `POST /sparql`, postavi limit i offset, pa u JSON telo unesi:
 }
 ```
 
-API automatski poznaje prefikse cim, m, rdf, rdfs, owl, xsd, md i dm; moguće je koristiti i eksplicitne PREFIX deklaracije.
+## Demonstracija promene modela
 
-- `limit=2&offset=0`: prva dva transformatora.
-- `limit=2&offset=2`: sledeća dva transformatora.
-- ASK: `ASK { m:PT_1 a cim:PowerTransformer }` vraća true.
-- Dodatni primeri su u `fixtures/queries/`.
+Učitaj demo profil, model i SHACL pravila (početna verzija `FTN6_v1`). Fajlovi iz `fixtures/differences/` služe za proverljivu demonstraciju:
 
-Rezultat se vraća u standardnom SPARQL Results JSON formatu; URI reference, datatipovi i odsutne OPTIONAL vrednosti ostaju očuvani. Paginacija se primenjuje na rezultat upita (posle njegovog LIMIT/OFFSET, ako postoje). Za stabilan redosled između stranica koristiti ORDER BY. API je namenjen SELECT i ASK upitima nad učitanim grafom: UPDATE, CONSTRUCT, DESCRIBE, SERVICE i FROM nisu podržani na ovoj ruti. SPARQL ne menja mrežu; izvedene/inverzne veze GDA servisa nisu dodatne RDF trojke u grafu.
+| Fajl | Očekivani ishod |
+| :--- | :--- |
+| `01-valid-rename.xml` | Menja naziv PT_1; verzija v2 |
+| `02-valid-rated-u.xml` | Menja ratedU prvog namotaja; verzija v3, nakon v2 |
+| `invalid-shacl.xml` | Negativan nazivni napon se odbija; v1 ostaje |
+| `invalid-version.xml` | Neispravna prethodna verzija se odbija |
+| `invalid-precondition.xml` | Neispunjen preduslov se odbija |
+| `invalid-profile.xml` | Nepoznato svojstvo se odbija |
 
-### Fajlovi dodati/izmenjeni u fazi 2
-
-- `application/services/resource_service.py` – GDA implementacija.
-- `application/services/sparql_service.py` – lokalni SPARQL i paginacija.
-- `tests/test_phase2.py` – novi testovi ruta i graničnih slučajeva.
-- `fixtures/queries/` – primeri SPARQL upita.
-
-## Demonstracija faze 3 kroz Swagger
-
-Učitaj profil i ispravan model kao u fazi 1.
-
-### Predefinisani izveštaji
-
-| HTTP zahtev | Očekivani rezultat |
-| --- | --- |
-| GET /reports | Spisak tri dostupna izveštaja |
-| GET /reports/type-counts | Pet konkretnih tipova i broj njihovih instanci (ukupno 28 resursa) |
-| GET /reports/duplicate-names | Prazna lista, jer su imena u osnovnom modelu različita |
-| GET /reports/children-counts | Četiri transformatora, svaki sa dva terminala i njihovim UID-ovima |
-
-Za demonstraciju duplikata učitaj `fixtures/FTN_6-model-duplicate-names.xml` kroz `POST /data`. Izveštaj `duplicate-names` sada prikazuje dva resursa PT_1 i PT_2 sa imenom Transformator 1. Ponovo učitaj osnovni model posle demonstracije.
-
-Parametri `limit` (1–1000) i `offset` omogućavaju paginaciju. Na primer:
-
-```text
-GET /reports/type-counts?limit=2&offset=2
+```mermaid
+flowchart LR
+    V1["FTN6_v1 · početni model"] -->|Forward 01| V2["FTN6_v2 · novo ime"]
+    V2 -->|Forward 02| V3["FTN6_v3 · novi napon"]
+    V3 -->|Reverse| V2
+    V2 -->|Reverse| V1
+    V1 -.->|Neispravan model razlika| X["409 · bez promene"]
 ```
 
-Zaglavlje odgovora `X-Total-Count` sadrži ukupan broj redova pre paginacije. Izveštaji se računaju SPARQL upitima i keširaju u memoriji prema verziji modela i nazivu izveštaja. Prazni rezultati se takođe keširaju. Pri promeni ili ponovnom učitavanju modela ili profila keš se invalidira, čak i ako identifikator verzije ostane isti. Asocijacije zapisane u oba smera ne broje se dvaput.
+U Swagger-u možeš najpre poslati fajl na `POST /differences` i proveriti `valid`, a zatim na `POST /differences/forward`. Nakon izmene proveri resurs i `GET /history`. Za poništavanje koristi `POST /differences/reverse`. Pogledaj [detaljno uputstvo za demonstraciju](docs/DEMO.md).
 
-### SHACL validacija
+### SHACL i integritet
 
-Datoteka `fixtures/FTN_6-shapes.ttl` sadrži NodeShape pravila za ConnectivityNode, Terminal, PowerTransformer, PowerTransformerEnd i RatioTapChanger, uključujući nasleđena svojstva. Proveravaju se datatipovi, kardinaliteti, dozvoljene enumeracije, ciljne klase asocijacija i dodatni domenski uslovi. Asocijacije mogu biti zapisane direktno ili inverzno.
+Sačuvani SHACL oblici koriste se automatski pri Difference Model validaciji. Kada je prethodno stanje validirano i pravila koriste podržane jednokoračne putanje, validacija se ograničava na izmenjene resurse i njihovo direktno/inverzno susedstvo pre i posle promene. Za nepoznato početno stanje, složene putanje, promene hijerarhije ili globalne SPARQL uslove automatski se validira ceo kandidat grafa.
 
-1. Učitaj `fixtures/FTN_6-model.xml` preko `POST /data`.
-2. Na `POST /validation` priloži `FTN_6-shapes.ttl`. Očekuje se `"conforms": true` i tekst izveštaja.
-3. Na `POST /validation/shapes` priloži isti Turtle fajl. Validni SHACL oblici čuvaju se kao `storage/shapes.ttl` i učitavaju pri sledećem pokretanju aplikacije. Neispravni SHACL oblici se odbijaju; prethodno sačuvane oblike ne menjaju.
-4. Učitaj `FTN_6-model-invalid-shacl.xml` preko `POST /data`.
-5. Ponovi `POST /validation` sa SHACL fajlom. Očekuje se `"conforms": false` i dva prekršaja: PT_1 nema ime i PTE_1_1 ima negativnu nazivnu voltažu (ratedU).
-6. Ponovo učitaj ispravan model posle demonstracije.
+Dodatna pravila, kao što su pozitivan nazivni napon ili `lowStep ≤ neutralStep ≤ highStep`, predstavljaju demonstracione domenske pretpostavke. Bez učitanih SHACL oblika Difference Model prolazi provere verzije, trojki, preduslova i RDFS profila, ali ne i SHACL proveru. Za punu demonstraciju uvek učitaj priložene oblike.
 
-`POST /validation` koristi privremene SHACL oblike bez menjanja sačuvanog modela ili oblika. `POST /validation/shapes` može da sačuva sintaksički i semantički valjane oblike i kada sam model ne prolazi njihovu validaciju. Puno učitavanje modela na `POST /data` i dalje proverava RDFS profil; SHACL se u ovoj fazi pokreće eksplicitno preko validacionih ruta.
+## Struktura projekta
 
-**Dodatna domenska pravila:** osim kardinaliteta radnog RDFS profila, za demonstraciju se zahteva mRID i ime, povezanost, redni broj, faze i čvor terminala, transformator i terminal kraja transformatora, njegova ratedS, ratedU i connectionKind, kao i lowStep, highStep, neutralStep i stepVoltageIncrement regulatora. Nazivna snaga, nazivni napon i korak napona moraju biti pozitivni, a lowStep ≤ neutralStep ≤ highStep. Ova dodatna pravila su radne pretpostavke za demonstraciju SHACL validacije, a ne tvrdnja da su sva ta svojstva obavezna u zvaničnom CIM profilu.
+```text
+MPPM_FTN_6/
+├── app.py
+├── api/
+│   ├── contracts.py
+│   └── routes/
+├── application/
+│   ├── cim_profile/           # RDFS profil i konformnost
+│   ├── services/              # GDA, SPARQL, izveštaji, promene
+│   ├── shacl_validator/
+│   ├── difference_model.py
+│   ├── reports_cache.py
+│   └── store.py
+├── fixtures/
+│   ├── differences/          # pozitivni i negativni primeri
+│   ├── queries/
+│   ├── FTN_6.rdf
+│   ├── FTN_6-model.xml
+│   └── FTN_6-shapes.ttl
+├── templates/                 # Web interfejs
+├── static/
+├── tests/
+├── docs/
+├── build.ps1
+├── build_exe.py
+├── requirements.txt
+└── .github/workflows/ci.yml
+```
 
-### Fajlovi dodati ili izmenjeni u fazi 3
+Direktorijum `storage/` kreira se automatski i nije deo Git repozitorijuma. Novo učitavanje punog modela zamenjuje stari model i resetuje aktivnu istoriju. Originalni fajlovi ranijih razlika mogu ostati lokalno radi analize.
 
-- `application/services/report_service.py` – tri SPARQL izveštaja.
-- `application/reports_cache.py` i `application/store.py` – keširanje, invalidacija i čuvanje oblika.
-- `application/services/validation_service.py` i `application/shacl_validator/shacl_validator.py` – validacija modela i oblika.
-- `fixtures/FTN_6-shapes.ttl` – SHACL oblici.
-- `fixtures/FTN_6-model-invalid-shacl.xml` i `fixtures/FTN_6-model-duplicate-names.xml` – demonstracioni modeli.
-- `tests/test_phase3.py` – deset novih automatizovanih testova.
-
-## Kako prolazi zahtev kroz kod
-
-`POST /data` → `api/routes/data_routes.py` → `application/services/data_service.py` → parsiranje u privremeni RDF graf → tipizacija i provera profila → `application/store.py` → JSON odgovor.
-
-- `application/cim_profile/cim_profile.py`: čita RDFS, pronalazi klase/atribute, nasleđivanje i tipove.
-- `application/snippet_generator.py`: generiše CIMXML isečke.
-- `application/cim_profile/conformance.py`: proverava klase, atribute, tipove, reference i kardinalitete; kod veze zapisane na oba kraja ista referenca ne broji se dvaput.
-- `application/services/profile_service.py`: upravlja učitavanjem, izvozom profila i isečcima.
-- `application/services/data_service.py`: učitava i serijalizuje RDF podatke.
-- `application/store.py`: trenutno stanje mreže, disk i keš (postojeća osnova).
-
-## Testovi
-
-Iz istog direktorijuma:
+## Testiranje i Windows distribucija
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Testiraju se sve funkcionalnosti prethodne faze, četiri GDA metode, filtriranje svojstava, ciklusi pri obilasku grafa, SPARQL SELECT/ASK, paginacija, i odbijanje nevalidnih i eksternih upita. U fazi 3 proveravaju se i sva tri izveštaja, paginacija, invalidacija keša, direktne i inverzne veze, privremena i trajna SHACL validacija, neispravni podaci i odbijanje neispravnih oblika. Svih 24 testa prolaze. Testovi koriste privremene direktorijume pa ne brišu stvarne podatke korisnika.
+37 automatizovanih testova pokrivaju učitavanje i izvoz, GDA, SPARQL, keširanje, SHACL, Difference Model, oporavak istorije, poništavanje i web rute.
 
-Testirano na Python 3.12 uz Flask 3.1.3, APIFlask 3.1.3, RDFLib 7.6.0 i pySHACL 0.40.2. Postoje upozorenja o zastarelim internim RDFLib metodama u bibliotekama za TriG/N-Quads; ne blokiraju izvoz niti testove.
+Za lokalnu Windows izgradnju u PowerShell-u:
 
-## Ostaje za narednu fazu
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
 
-- zvaničan Schema Composer eksport i verifikacija konačnog profila;
-- primeri ispravnog i neispravnog modela razlika, primena, SHACL validacija promena, istorija i reverse;
-- Windows mppm.exe preko PyInstaller-a;
-- opciono: GUI sa prikazom grafa i API akcijama za viši broj bodova.
+Nakon uspešne izgradnje pokreni `dist\mppm.exe` i otvori web adresu iz odeljka za pokretanje. Alternativno, workflow **Test and build** na GitHub Actions pokreće testove i gradi Windows artefakt **mppm-windows**. Windows binarna datoteka se generiše na Windows-u; ovaj repozitorijum sadrži izvorni kod i build skriptu, a ne unapred izgrađeni Windows EXE. PyInstaller paket je izgrađen i funkcionalno proveren na Linux-u (demo, SHACL, web rute, izveštaji, forward, istorija i reverse). Windows build nije pokrenut u ovom okruženju.
 
-Rute i servisni moduli iz početnog projekta koji još nisu implementirani ostavljeni su kao TODO; zato Swagger prikazuje i operacije koje u ovoj fazi još ne rade.
+## Napomene
+
+- Priloženi RDFS profil je radna rekonstrukcija prema stvarnom FTN_6 dijagramu, **ne zvaničan Schema Composer eksport**. Za predaju ga proveriti i izvesti u Enterprise Architect-u. 
+- Primeri su sintetički podaci za akademsku demonstraciju, ne projektovanje stvarne elektroenergetske mreže.
+- Aplikacija je namenjena lokalnom radu i odbrani projekta; nije konfigurisan produkcioni server niti višekorisnička autentifikacija.
+
+**Tehnologije:** Python · Flask / APIFlask · RDFLib · SPARQL · pySHACL · HTML/CSS/JavaScript · PyInstaller.

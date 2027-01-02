@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FTN 06 | MPPM</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+<script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><span class="mark">M</span><div><strong>MPPM <span class="accent">/ FTN 06</span></strong><small>Modeli podataka u pametnim mrežama</small></div></div><a class="docs" href="/docs" target="_blank">Swagger API ↗</a></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="eyebrow">CIM · RDF · SHACL</div><h1>Model električne mreže</h1><p>Pregled resursa, veza i verzija modela.</p></div><button id="demo" class="primary">Učitaj demo model</button></section>
+<section class="metrics" aria-label="Statistika">
+<div><small>Resursi</small><strong id="resource-count">–</strong></div>
+<div><small>Tipovi resursa</small><strong id="class-count">–</strong></div>
+<div><small>RDF trojke</small><strong id="triple-count">–</strong></div>
+<div><small>Trenutna verzija</small><strong id="version" class="version">–</strong></div>
+</section>
+<div id="status" role="status" aria-live="polite" class="status">Učitavanje stanja…</div>
+<section class="layout">
+<div class="main-column">
+<article class="panel"><div class="panel-heading"><h2>Topologija mreže</h2><select id="resource-select" aria-label="Izaberi resurs"><option value="">Svi resursi</option></select></div><div class="graph-wrap"><canvas id="graph" aria-label="Dijagram asocijacija CIM resursa"></canvas></div><div id="legend" class="legend"></div><div id="detail" class="detail">Izaberi resurs u dijagramu za prikaz atributa i asocijacija.</div></article>
+<article class="panel"><div class="panel-heading"><h2>Izveštaji</h2><select id="report-select" aria-label="Izveštaj"><option value="type-counts">Broj instanci po tipu</option><option value="duplicate-names">Duplirana imena</option><option value="children-counts">Terminali po transformatoru</option></select></div><div id="report" class="table-wrapper"></div></article>
+<article class="panel"><div class="panel-heading"><h2>Istorija verzija</h2><button id="reverse" class="secondary">Poništi poslednju</button></div><div id="history" class="table-wrapper"></div></article>
+<article class="panel"><div class="panel-heading"><h2>SPARQL</h2><button id="query-run" class="secondary">Izvrši upit</button></div><textarea id="query" aria-label="SPARQL upit" spellcheck="false">SELECT ?id ?name WHERE {
+  ?id a cim:PowerTransformer ;
+      cim:IdentifiedObject.name ?name .
+} ORDER BY ?id</textarea><pre id="query-result" class="result">Rezultat upita biće prikazan ovde.</pre></article>
+</div>
+<aside>
+<article class="panel"><h2>Učitavanje podataka</h2>
+<form class="upload" data-path="/profiles"><label for="profile-file">RDFS profil <span id="profile-state" class="tag"></span></label><input id="profile-file" type="file" accept=".rdf,.xml" required><button class="secondary">Učitaj profil</button></form>
+<form class="upload" data-path="/data"><label for="model-file">CIMXML / RDF model</label><input id="model-file" type="file" accept=".rdf,.xml,.cimxml,.ttl,.nt" required><button class="secondary">Učitaj model</button></form>
+<form class="upload" data-path="/validation/shapes"><label for="shapes-file">SHACL pravila <span id="shapes-state" class="tag"></span></label><input id="shapes-file" type="file" accept=".ttl" required><button class="secondary">Sačuvaj i validiraj</button></form>
+</article>
+<article class="panel"><h2>Difference Model</h2><label for="diff-file">CIMXML fajl promene</label><input id="diff-file" type="file" accept=".xml,.rdf,.cimxml"><div class="actions"><button id="preview" class="secondary">Proveri</button><button id="apply" class="primary">Primeni</button></div><pre class="result" id="diff-result">Provera ne menja model.</pre></article>
+<article class="panel"><h2>Izvoz podataka</h2><div class="exports"><a href="/data/xml" download="model.xml">CIMXML</a><a href="/data/ttl" download="model.ttl">Turtle</a><a href="/data/nt" download="model.nt">N-Triples</a><a href="/data/trig" download="model.trig">TriG</a><a href="/data/nq" download="model.nq">N-Quads</a><a href="/profiles/snippets?use_types=true" download="snippets.xml">Šabloni</a></div></article>
+</aside>
+</section>
+</main>
+<footer class="wrap">FTN · Primenjeno softversko inženjerstvo · Tema 6</footer>
+</body></html>

@@ -1,6 +1,7 @@
 import json
 import sys
 import threading
+from uuid import uuid4
 from pathlib import Path
 
 from rdflib import RDF, Graph, Namespace
@@ -25,12 +26,15 @@ profile = CIMProfile()
 graph = Graph()
 history: list[dict] = []
 shapes = Graph()
+shacl_valid = False  # Only true when current graph and saved shapes were validated together.
 lock = threading.RLock()
 
 
 def changed() -> None:
+    global shacl_valid
     with lock:
         reports_cache.clear()
+        shacl_valid = False
 
 
 def version() -> str | None:
@@ -44,7 +48,9 @@ def version() -> str | None:
 
 def save_model() -> None:
     STORAGE.mkdir(exist_ok=True)
-    graph.serialize(MODEL_FILE, format="nt", encoding="utf-8")
+    temp_file = MODEL_FILE.with_suffix(".tmp")
+    graph.serialize(temp_file, format="nt", encoding="utf-8")
+    temp_file.replace(MODEL_FILE)
 
 
 def save_profile() -> None:
@@ -68,8 +74,10 @@ def save_history(new_history: list[dict]) -> None:
 
 def save_difference(content: bytes) -> str:
     DIFFERENCES.mkdir(parents=True, exist_ok=True)
-    path = DIFFERENCES / f"{len(history) + 1:03d}.xml"
-    path.write_bytes(content)
+    path = DIFFERENCES / f"{uuid4().hex}.xml"
+    temp_file = path.with_suffix(".tmp")
+    temp_file.write_bytes(content)
+    temp_file.replace(path)
     return path.relative_to(STORAGE).as_posix()
 
 
@@ -83,6 +91,9 @@ def load_difference(file) -> DifferenceModel:
 
 def restore() -> None:
     global graph, history, shapes
+    graph = Graph()
+    history = []
+    shapes = Graph()
     if SHAPES_FILE.exists():
         shapes = Graph().parse(SHAPES_FILE, format="turtle")
     if MODEL_FILE.exists():
@@ -92,9 +103,16 @@ def restore() -> None:
         profile.load([str(PROFILE_FILE)])
         profile.apply_datatypes(graph)
     if HISTORY_FILE.exists():
-        history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
-    for entry in history:
-        load_difference(STORAGE / entry["file"]).apply_forward(graph)
+        saved_history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        for entry in saved_history:
+            model = load_difference(STORAGE / entry["file"])
+            if model.id != entry["id"] or model.supersedes != entry["supersedes"]:
+                raise ValueError("Saved history does not match its difference file")
+            errors = model.check_forward(graph, version())
+            if errors:
+                raise ValueError("Saved history cannot be replayed: " + "; ".join(errors))
+            model.apply_forward(graph)
+            history.append(entry)
     changed()
 
 

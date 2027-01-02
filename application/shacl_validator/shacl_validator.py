@@ -1,10 +1,9 @@
 from pyshacl import validate
-from rdflib import RDF, Graph, Namespace, URIRef
+from rdflib import RDF, RDFS, Graph, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.plugins.sparql.parser import parseQuery
 from rdflib.plugins.sparql.parserutils import CompValue
 from pyparsing import ParseResults
-from rdflib.term import Node
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
@@ -51,98 +50,71 @@ def _validate(data_graph: Graph, shapes_graph: Graph, focus_nodes=None, use_shap
     return bool(conforms), str(report_text)
 
 
-def _path_length(shapes: Graph, path: Node) -> int:
-    if (path, RDF.first, None) not in shapes:
-        return 1
-    length = 0
-    for step in Collection(shapes, path):
-        length += _path_length(shapes, step)
-    return length
+# Conservative subset of SHACL whose constraints depend on a focus node,
+# its directly linked RDF values, and the values' types.
+_LOCAL_PREDICATES = {
+    SH.targetClass, SH.property, SH.path, SH.inversePath, SH.alternativePath,
+    SH.nodeKind, SH["class"], SH.datatype, SH["in"], SH.minCount, SH.maxCount,
+    SH.minLength, SH.maxLength, SH.minExclusive, SH.maxExclusive,
+    SH.minInclusive, SH.maxInclusive, SH.lessThan, SH.lessThanOrEquals,
+    SH.equals, SH.disjoint, SH.pattern, SH.flags, SH.message, SH.severity,
+    SH.name, SH.description, SH.order,
+}
 
 
-def _shape_depth(shapes: Graph, shape: Node) -> int:
-    depth = 0
-    for prop in shapes.objects(shape, SH.property):
-        length = _path_length(shapes, shapes.value(prop, SH.path))
-        for nested in shapes.objects(prop, SH.node):
-            length += _shape_depth(shapes, nested)
-        depth = max(depth, length)
-    return depth
-
-
-def _shapes_depth(shapes: Graph) -> int:
-    depth = 0
-    for shape in shapes.subjects(RDF.type, SH.NodeShape):
-        depth = max(depth, _shape_depth(shapes, shape))
-    return depth
-
-
-def _has_sparql(shapes: Graph, shape: Node) -> bool:
-    if (shape, SH.sparql, None) in shapes:
+def _one_hop(shapes: Graph, path) -> bool:
+    if isinstance(path, URIRef):
         return True
-    for prop in shapes.objects(shape, SH.property):
-        if (prop, SH.sparql, None) in shapes:
-            return True
+    inverse = shapes.value(path, SH.inversePath)
+    alternative = shapes.value(path, SH.alternativePath)
+    if isinstance(inverse, URIRef):
+        return True
+    if alternative is not None:
+        try:
+            alternatives = list(Collection(shapes, alternative))
+        except Exception:
+            return False
+        return bool(alternatives) and all(
+            isinstance(part, URIRef) or isinstance(shapes.value(part, SH.inversePath), URIRef)
+            for part in alternatives
+        )
     return False
 
 
-def _split_shapes(shapes: Graph) -> tuple[list[Node], list[Node]]:
-    path_shapes: list[Node] = []
-    sparql_shapes: list[Node] = []
-    for shape in shapes.subjects(RDF.type, SH.NodeShape):
-        if _has_sparql(shapes, shape):
-            sparql_shapes.append(shape)
-        else:
-            path_shapes.append(shape)
-    return path_shapes, sparql_shapes
+def _local_shapes(shapes: Graph) -> bool:
+    if any(str(p).startswith(str(SH)) and p not in _LOCAL_PREDICATES
+           for p in shapes.predicates()):
+        return False
+    return all(_one_hop(shapes, path) for path in shapes.objects(None, SH.path))
 
 
-def _neighbourhood(graph: Graph, nodes: set[Node], links: int) -> set[Node]:
-    found: set[Node] = set(nodes)
-    newly_found: set[Node] = set(nodes)
-    for _ in range(links):
-        next_nodes: set[Node] = set()
-        for node in newly_found:
-            for prop, value in graph.predicate_objects(node):
-                if prop != RDF.type and isinstance(value, URIRef):
-                    next_nodes.add(value)
-            for subject in graph.subjects(None, node):
-                next_nodes.add(subject)
-        newly_found = next_nodes.difference(found)
-        found.update(newly_found)
-    return found
+def validate_change(data_graph: Graph, shapes_graph: Graph, changes: list[Graph],
+                    *, before: Graph | None = None, previous_valid: bool = False) -> tuple[bool, str]:
+    """Validate local focus nodes only when a valid baseline and bounded SHACL
+    paths prove it safe; otherwise validate the whole candidate graph.
 
-
-def _targets(data_graph: Graph, shapes: Graph, shape: Node) -> set[Node]:
-    found: set[Node] = set(shapes.objects(shape, SH.targetNode))
-    for cim_class in shapes.objects(shape, SH.targetClass):
-        found.update(data_graph.subjects(RDF.type, cim_class))
-    for prop in shapes.objects(shape, SH.targetSubjectsOf):
-        found.update(data_graph.subjects(prop, None))
-    for prop in shapes.objects(shape, SH.targetObjectsOf):
-        found.update(data_graph.objects(None, prop))
-    return found
-
-
-def validate_change(data_graph: Graph, shapes_graph: Graph, changes: list[Graph]) -> tuple[bool, str]:
-    changed: set[Node] = set()
+    The old and new neighborhoods both matter for deletions/inverse paths.
+    Global SPARQL, nested or unbounded paths and schema changes use full
+    validation rather than risk ignoring an affected focus node.
+    """
+    changed = set()
+    schema_changed = False
     for statements in changes:
-        for subject, _, value in statements:
+        for subject, predicate, value in statements:
             changed.add(subject)
-            if isinstance(value, URIRef):
+            if isinstance(value, URIRef) and predicate != RDF.type:
                 changed.add(value)
-    focus = _neighbourhood(data_graph, changed, _shapes_depth(shapes_graph))
-
-    path_shapes, sparql_shapes = _split_shapes(shapes_graph)
-    reports: list[str] = []
-    for shape in path_shapes:
-        shape_focus = focus.intersection(_targets(data_graph, shapes_graph, shape))
-        if shape_focus:
-            conforms, report = _validate(data_graph, shapes_graph, list(shape_focus), [shape])
-            if not conforms:
-                reports.append(report)
-    if sparql_shapes:
-        conforms, report = _validate(data_graph, shapes_graph, use_shapes=sparql_shapes)
-        if not conforms:
-            reports.append(report)
-    return len(reports) == 0, "\n".join(reports)
+            if predicate == RDFS.subClassOf:
+                schema_changed = True
+    if not previous_valid or before is None or schema_changed or not _local_shapes(shapes_graph):
+        return _validate(data_graph, shapes_graph)
+    focus = set(changed)
+    for graph in (before, data_graph):
+        for node in changed:
+            focus.update(value for predicate, value in graph.predicate_objects(node)
+                         if predicate != RDF.type and isinstance(value, URIRef))
+            focus.update(subject for subject, predicate in graph.subject_predicates(node)
+                         if predicate != RDF.type and isinstance(subject, URIRef))
+    # With focus_nodes alone pySHACL intersects the list with each shape's
+    # own target set. This also covers a newly added or removed rdf:type.
+    return _validate(data_graph, shapes_graph, focus_nodes=sorted(focus, key=str))

@@ -1,4 +1,4 @@
-flask
-apiflask
-rdflib
-pyshacl
+Flask==3.1.3
+APIFlask==3.1.3
+rdflib==7.6.0
+pyshacl==0.40.2

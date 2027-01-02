@@ -1,0 +1,23 @@
+digraph FTN6 {
+ graph [rankdir=LR, bgcolor="#f5f9f8", pad="0.32", nodesep="0.42", ranksep="0.60", fontname="DejaVu Sans", color="#d9e4e2", dpi=150];
+ node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=10.8, fontcolor="#17333b", penwidth=1.4, margin="0.16,0.11"];
+ edge [color="#779398", fontname="DejaVu Sans", fontsize=8.4, fontcolor="#526e73", arrowsize=0.65, penwidth=1.2];
+ labelloc="t"; label="FTN_6 · Primer topologije transformatora PT_1"; fontsize=17; fontcolor="#17333b";
+ "CN_1" [label="CN_1\nConnectivityNode", fillcolor="#f5dfc0", color="#b47c34"];
+ "T_1_1" [label="T_1_1\nTerminal", fillcolor="#dce8f6", color="#417cac"];
+ "PTE_1_1" [label="PTE_1_1\nPowerTransformerEnd", fillcolor="#eee1f6", color="#8d65ac"];
+ "PT_1" [label="PT_1\nPowerTransformer", fillcolor="#d3ede8", color="#087c78"];
+ "PTE_1_2" [label="PTE_1_2\nPowerTransformerEnd", fillcolor="#eee1f6", color="#8d65ac"];
+ "T_1_2" [label="T_1_2\nTerminal", fillcolor="#dce8f6", color="#417cac"];
+ "CN_2" [label="CN_2\nConnectivityNode", fillcolor="#f5dfc0", color="#b47c34"];
+ "RTC_1" [label="RTC_1\nRatioTapChanger", fillcolor="#dfebd8", color="#547a4c"];
+ "PTE_1_1" -> "PT_1" [label="PowerTransformer"];
+ "PTE_1_1" -> "T_1_1" [label="Terminal"];
+ "PTE_1_2" -> "PT_1" [label="PowerTransformer"];
+ "PTE_1_2" -> "T_1_2" [label="Terminal"];
+ "RTC_1" -> "PTE_1_1" [label="TransformerEnd"];
+ "T_1_1" -> "PT_1" [label="ConductingEquipment"];
+ "T_1_1" -> "CN_1" [label="ConnectivityNode"];
+ "T_1_2" -> "PT_1" [label="ConductingEquipment"];
+ "T_1_2" -> "CN_2" [label="ConnectivityNode"];
+}

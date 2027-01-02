@@ -22,6 +22,7 @@ def upload_shapes(content: bytes) -> dict:
         except Exception:
             store.shapes = previous
             raise
+        store.shacl_valid = conforms
     return {
         "message": "SHACL shapes loaded",
         "triples": len(candidate),
