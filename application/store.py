@@ -54,7 +54,9 @@ def save_profile() -> None:
 
 def save_shapes() -> None:
     STORAGE.mkdir(exist_ok=True)
-    shapes.serialize(SHAPES_FILE, format="turtle", encoding="utf-8")
+    temp_file = SHAPES_FILE.with_suffix(".tmp")
+    shapes.serialize(temp_file, format="turtle", encoding="utf-8")
+    temp_file.replace(SHAPES_FILE)
 
 
 def save_history(new_history: list[dict]) -> None:
@@ -93,6 +95,7 @@ def restore() -> None:
         history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
     for entry in history:
         load_difference(STORAGE / entry["file"]).apply_forward(graph)
+    changed()
 
 
 restore()

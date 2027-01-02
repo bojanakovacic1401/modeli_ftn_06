@@ -3,10 +3,28 @@ from application.shacl_validator.shacl_validator import load_shapes, validate_gr
 
 
 def validate(content: bytes) -> dict:
-    # TODO
-    raise NotImplementedError
+    shapes = load_shapes(content)
+    with store.lock:
+        conforms, report = validate_graph(store.graph, shapes)
+    return {"conforms": conforms, "report": report}
 
 
 def upload_shapes(content: bytes) -> dict:
-    # TODO
-    raise NotImplementedError
+    candidate = load_shapes(content)
+    with store.lock:
+        # Validate the SHACL schema itself before writing it to disk. A valid
+        # set of shapes may correctly report violations in the current data.
+        conforms, report = validate_graph(store.graph, candidate)
+        previous = store.shapes
+        try:
+            store.shapes = candidate
+            store.save_shapes()
+        except Exception:
+            store.shapes = previous
+            raise
+    return {
+        "message": "SHACL shapes loaded",
+        "triples": len(candidate),
+        "conforms": conforms,
+        "report": report,
+    }

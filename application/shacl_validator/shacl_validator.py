@@ -1,23 +1,54 @@
 from pyshacl import validate
 from rdflib import RDF, Graph, Namespace, URIRef
 from rdflib.collection import Collection
+from rdflib.plugins.sparql.parser import parseQuery
+from rdflib.plugins.sparql.parserutils import CompValue
+from pyparsing import ParseResults
 from rdflib.term import Node
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
 
-def load_shapes(shapes_turtle: str) -> Graph:
-    return Graph().parse(data=shapes_turtle, format="turtle")
+def _check_local_sparql(node) -> None:
+    if isinstance(node, CompValue):
+        if node.name in ("ServiceGraphPattern", "DatasetClause"):
+            raise ValueError("External SERVICE and FROM clauses are not supported in SHACL")
+        for child in node.values():
+            _check_local_sparql(child)
+    elif isinstance(node, (list, tuple, ParseResults)):
+        for child in node:
+            _check_local_sparql(child)
+
+
+def load_shapes(shapes_turtle: str | bytes) -> Graph:
+    graph = Graph().parse(data=shapes_turtle, format="turtle")
+    shape_types = (SH.NodeShape, SH.PropertyShape)
+    targets = (SH.targetClass, SH.targetNode, SH.targetSubjectsOf, SH.targetObjectsOf)
+    if not (any((None, RDF.type, kind) in graph for kind in shape_types)
+            or any((None, predicate, None) in graph for predicate in targets)):
+        raise ValueError("No SHACL shape found")
+    for predicate in (SH.select, SH.ask, SH.construct):
+        for query in graph.objects(None, predicate):
+            # parseQuery accepts prefix names without expanding them; SHACL
+            # may supply those prefixes through sh:prefixes.
+            parsed = parseQuery(str(query))
+            for part in parsed:
+                _check_local_sparql(part)
+    return graph
 
 
 def validate_graph(data_graph: Graph, shapes_graph: Graph) -> tuple[bool, str]:
-    return _validate(data_graph, shapes_graph)
+    return _validate(data_graph, shapes_graph, meta_shacl=True)
 
 
-def _validate(data_graph: Graph, shapes_graph: Graph, focus_nodes=None, use_shapes=None) -> tuple[bool, str]:
-    conforms, _, report_text = validate(
-        data_graph, shacl_graph=shapes_graph, focus_nodes=focus_nodes, use_shapes=use_shapes)
-    return conforms, report_text
+def _validate(data_graph: Graph, shapes_graph: Graph, focus_nodes=None, use_shapes=None,
+              meta_shacl=False) -> tuple[bool, str]:
+    conforms, report_graph, report_text = validate(
+        data_graph, shacl_graph=shapes_graph, focus_nodes=focus_nodes, use_shapes=use_shapes,
+        meta_shacl=meta_shacl, advanced=False, js=False, do_owl_imports=False)
+    if not isinstance(report_graph, Graph):
+        raise ValueError(str(report_graph))
+    return bool(conforms), str(report_text)
 
 
 def _path_length(shapes: Graph, path: Node) -> int:

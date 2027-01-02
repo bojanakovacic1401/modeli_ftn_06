@@ -1,0 +1,423 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:cim="http://iec.ch/TC57/CIM100#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xml:base="http://example.org/model">
+    <md:FullModel rdf:about="#FTN6_v1">
+        <md:Model.created>2026-12-26T12:00:00Z</md:Model.created>
+        <md:Model.description>FTN_6 - četiri dvonamotajna transformatora</md:Model.description>
+    </md:FullModel>
+    <cim:ConnectivityNode rdf:ID="CN_1">
+        <cim:IdentifiedObject.mRID>CN_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>110 kV - Sever</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Sabirnica</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>CN_1</cim:IdentifiedObject.aliasName>
+    </cim:ConnectivityNode>
+    <cim:ConnectivityNode rdf:ID="CN_2">
+        <cim:IdentifiedObject.mRID>CN_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>20 kV - Sever</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Sabirnica</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>CN_2</cim:IdentifiedObject.aliasName>
+    </cim:ConnectivityNode>
+    <cim:ConnectivityNode rdf:ID="CN_3">
+        <cim:IdentifiedObject.mRID>CN_3</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>110 kV - Jug</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Sabirnica</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>CN_3</cim:IdentifiedObject.aliasName>
+    </cim:ConnectivityNode>
+    <cim:ConnectivityNode rdf:ID="CN_4">
+        <cim:IdentifiedObject.mRID>CN_4</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>20 kV - Jug</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Sabirnica</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>CN_4</cim:IdentifiedObject.aliasName>
+    </cim:ConnectivityNode>
+    <cim:PowerTransformer rdf:ID="PT_1">
+        <cim:IdentifiedObject.mRID>PT_1</cim:IdentifiedObject.mRID>
+        
+        <cim:IdentifiedObject.description>Dvonamotajni energetski transformator</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PT_1</cim:IdentifiedObject.aliasName>
+        <cim:Equipment.normallyInService rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.normallyInService>
+        <cim:Equipment.inService rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.inService>
+        <cim:Equipment.aggregate rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</cim:Equipment.aggregate>
+        <cim:Equipment.networkAnalysisEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.networkAnalysisEnabled>
+        <cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#float">235.0</cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent>
+        <cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage>
+        <cim:PowerTransformer.beforeShortCircuitAnglePf rdf:datatype="http://www.w3.org/2001/XMLSchema#float">18.0</cim:PowerTransformer.beforeShortCircuitAnglePf>
+        <cim:PowerTransformer.highSideMinOperatingU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">105000.0</cim:PowerTransformer.highSideMinOperatingU>
+        <cim:PowerTransformer.isPartOfGeneratorUnit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</cim:PowerTransformer.isPartOfGeneratorUnit>
+        <cim:PowerTransformer.operationalValuesConsidered rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:PowerTransformer.operationalValuesConsidered>
+        <cim:PowerTransformer.vectorGroup>Dyn11</cim:PowerTransformer.vectorGroup>
+    </cim:PowerTransformer>
+    <cim:Terminal rdf:ID="T_1_1">
+        <cim:IdentifiedObject.mRID>T_1_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal TR1/1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Priključak namotaja</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>T_1_1</cim:IdentifiedObject.aliasName>
+        <cim:ACDCTerminal.connected rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:ACDCTerminal.connected>
+        <cim:ACDCTerminal.sequenceNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</cim:ACDCTerminal.sequenceNumber>
+        <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+        <cim:Terminal.ConductingEquipment rdf:resource="#PT_1" />
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_1" />
+    </cim:Terminal>
+    <cim:PowerTransformerEnd rdf:ID="PTE_1_1">
+        <cim:IdentifiedObject.mRID>PTE_1_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Namotaj TR1/1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Visokonaponski namotaj</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PTE_1_1</cim:IdentifiedObject.aliasName>
+        <cim:PowerTransformerEnd.b rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-05</cim:PowerTransformerEnd.b>
+        <cim:PowerTransformerEnd.b0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1e-05</cim:PowerTransformerEnd.b0>
+        <cim:PowerTransformerEnd.g rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3e-06</cim:PowerTransformerEnd.g>
+        <cim:PowerTransformerEnd.g0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-06</cim:PowerTransformerEnd.g0>
+        <cim:PowerTransformerEnd.phaseAngleClock rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:PowerTransformerEnd.phaseAngleClock>
+        <cim:PowerTransformerEnd.r rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.7</cim:PowerTransformerEnd.r>
+        <cim:PowerTransformerEnd.r0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.8</cim:PowerTransformerEnd.r0>
+        <cim:PowerTransformerEnd.ratedS rdf:datatype="http://www.w3.org/2001/XMLSchema#float">40000000.0</cim:PowerTransformerEnd.ratedS>
+        <cim:PowerTransformerEnd.ratedU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">-110000.0</cim:PowerTransformerEnd.ratedU>
+        <cim:PowerTransformerEnd.x rdf:datatype="http://www.w3.org/2001/XMLSchema#float">6.7</cim:PowerTransformerEnd.x>
+        <cim:PowerTransformerEnd.x0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">7.2</cim:PowerTransformerEnd.x0>
+        <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.D" />
+        <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#PT_1" />
+        <cim:TransformerEnd.Terminal rdf:resource="#T_1_1" />
+    </cim:PowerTransformerEnd>
+    <cim:Terminal rdf:ID="T_1_2">
+        <cim:IdentifiedObject.mRID>T_1_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal TR1/2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Priključak namotaja</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>T_1_2</cim:IdentifiedObject.aliasName>
+        <cim:ACDCTerminal.connected rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:ACDCTerminal.connected>
+        <cim:ACDCTerminal.sequenceNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</cim:ACDCTerminal.sequenceNumber>
+        <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+        <cim:Terminal.ConductingEquipment rdf:resource="#PT_1" />
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_2" />
+    </cim:Terminal>
+    <cim:PowerTransformerEnd rdf:ID="PTE_1_2">
+        <cim:IdentifiedObject.mRID>PTE_1_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Namotaj TR1/2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Niskonaponski namotaj</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PTE_1_2</cim:IdentifiedObject.aliasName>
+        <cim:PowerTransformerEnd.b rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-05</cim:PowerTransformerEnd.b>
+        <cim:PowerTransformerEnd.b0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1e-05</cim:PowerTransformerEnd.b0>
+        <cim:PowerTransformerEnd.g rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3e-06</cim:PowerTransformerEnd.g>
+        <cim:PowerTransformerEnd.g0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-06</cim:PowerTransformerEnd.g0>
+        <cim:PowerTransformerEnd.phaseAngleClock rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</cim:PowerTransformerEnd.phaseAngleClock>
+        <cim:PowerTransformerEnd.r rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.05</cim:PowerTransformerEnd.r>
+        <cim:PowerTransformerEnd.r0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.06</cim:PowerTransformerEnd.r0>
+        <cim:PowerTransformerEnd.ratedS rdf:datatype="http://www.w3.org/2001/XMLSchema#float">40000000.0</cim:PowerTransformerEnd.ratedS>
+        <cim:PowerTransformerEnd.ratedU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">20000.0</cim:PowerTransformerEnd.ratedU>
+        <cim:PowerTransformerEnd.x rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.22</cim:PowerTransformerEnd.x>
+        <cim:PowerTransformerEnd.x0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.25</cim:PowerTransformerEnd.x0>
+        <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.Yn" />
+        <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#PT_1" />
+        <cim:TransformerEnd.Terminal rdf:resource="#T_1_2" />
+    </cim:PowerTransformerEnd>
+    <cim:RatioTapChanger rdf:ID="RTC_1">
+        <cim:IdentifiedObject.mRID>RTC_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Regulator TR1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Regulator odnosa na visokonaponskom namotaju</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>RTC_1</cim:IdentifiedObject.aliasName>
+        <cim:TapChanger.controlEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:TapChanger.controlEnabled>
+        <cim:TapChanger.highStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</cim:TapChanger.highStep>
+        <cim:TapChanger.initialDelay rdf:datatype="http://www.w3.org/2001/XMLSchema#float">10.0</cim:TapChanger.initialDelay>
+        <cim:TapChanger.lowStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-8</cim:TapChanger.lowStep>
+        <cim:TapChanger.ltcFlag rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:TapChanger.ltcFlag>
+        <cim:TapChanger.neutralStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:TapChanger.neutralStep>
+        <cim:TapChanger.neutralU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:TapChanger.neutralU>
+        <cim:TapChanger.normalStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:TapChanger.normalStep>
+        <cim:TapChanger.subsequentDelay rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</cim:TapChanger.subsequentDelay>
+        <cim:TapChanger.step rdf:datatype="http://www.w3.org/2001/XMLSchema#float">-1.0</cim:TapChanger.step>
+        <cim:RatioTapChanger.stepVoltageIncrement rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.25</cim:RatioTapChanger.stepVoltageIncrement>
+        <cim:RatioTapChanger.tculControlMode rdf:resource="http://iec.ch/TC57/CIM100#TransformerControlMode.volt" />
+        <cim:RatioTapChanger.TransformerEnd rdf:resource="#PTE_1_1" />
+    </cim:RatioTapChanger>
+    <cim:PowerTransformer rdf:ID="PT_2">
+        <cim:IdentifiedObject.mRID>PT_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Transformator 2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Dvonamotajni energetski transformator</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PT_2</cim:IdentifiedObject.aliasName>
+        <cim:Equipment.normallyInService rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.normallyInService>
+        <cim:Equipment.inService rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.inService>
+        <cim:Equipment.aggregate rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</cim:Equipment.aggregate>
+        <cim:Equipment.networkAnalysisEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.networkAnalysisEnabled>
+        <cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#float">240.0</cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent>
+        <cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage>
+        <cim:PowerTransformer.beforeShortCircuitAnglePf rdf:datatype="http://www.w3.org/2001/XMLSchema#float">18.0</cim:PowerTransformer.beforeShortCircuitAnglePf>
+        <cim:PowerTransformer.highSideMinOperatingU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">105000.0</cim:PowerTransformer.highSideMinOperatingU>
+        <cim:PowerTransformer.isPartOfGeneratorUnit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</cim:PowerTransformer.isPartOfGeneratorUnit>
+        <cim:PowerTransformer.operationalValuesConsidered rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:PowerTransformer.operationalValuesConsidered>
+        <cim:PowerTransformer.vectorGroup>Dyn11</cim:PowerTransformer.vectorGroup>
+    </cim:PowerTransformer>
+    <cim:Terminal rdf:ID="T_2_1">
+        <cim:IdentifiedObject.mRID>T_2_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal TR2/1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Priključak namotaja</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>T_2_1</cim:IdentifiedObject.aliasName>
+        <cim:ACDCTerminal.connected rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:ACDCTerminal.connected>
+        <cim:ACDCTerminal.sequenceNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</cim:ACDCTerminal.sequenceNumber>
+        <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+        <cim:Terminal.ConductingEquipment rdf:resource="#PT_2" />
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_1" />
+    </cim:Terminal>
+    <cim:PowerTransformerEnd rdf:ID="PTE_2_1">
+        <cim:IdentifiedObject.mRID>PTE_2_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Namotaj TR2/1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Visokonaponski namotaj</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PTE_2_1</cim:IdentifiedObject.aliasName>
+        <cim:PowerTransformerEnd.b rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-05</cim:PowerTransformerEnd.b>
+        <cim:PowerTransformerEnd.b0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1e-05</cim:PowerTransformerEnd.b0>
+        <cim:PowerTransformerEnd.g rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3e-06</cim:PowerTransformerEnd.g>
+        <cim:PowerTransformerEnd.g0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-06</cim:PowerTransformerEnd.g0>
+        <cim:PowerTransformerEnd.phaseAngleClock rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:PowerTransformerEnd.phaseAngleClock>
+        <cim:PowerTransformerEnd.r rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.7</cim:PowerTransformerEnd.r>
+        <cim:PowerTransformerEnd.r0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.8</cim:PowerTransformerEnd.r0>
+        <cim:PowerTransformerEnd.ratedS rdf:datatype="http://www.w3.org/2001/XMLSchema#float">40000000.0</cim:PowerTransformerEnd.ratedS>
+        <cim:PowerTransformerEnd.ratedU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:PowerTransformerEnd.ratedU>
+        <cim:PowerTransformerEnd.x rdf:datatype="http://www.w3.org/2001/XMLSchema#float">6.7</cim:PowerTransformerEnd.x>
+        <cim:PowerTransformerEnd.x0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">7.2</cim:PowerTransformerEnd.x0>
+        <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.D" />
+        <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#PT_2" />
+        <cim:TransformerEnd.Terminal rdf:resource="#T_2_1" />
+    </cim:PowerTransformerEnd>
+    <cim:Terminal rdf:ID="T_2_2">
+        <cim:IdentifiedObject.mRID>T_2_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal TR2/2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Priključak namotaja</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>T_2_2</cim:IdentifiedObject.aliasName>
+        <cim:ACDCTerminal.connected rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:ACDCTerminal.connected>
+        <cim:ACDCTerminal.sequenceNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</cim:ACDCTerminal.sequenceNumber>
+        <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+        <cim:Terminal.ConductingEquipment rdf:resource="#PT_2" />
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_2" />
+    </cim:Terminal>
+    <cim:PowerTransformerEnd rdf:ID="PTE_2_2">
+        <cim:IdentifiedObject.mRID>PTE_2_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Namotaj TR2/2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Niskonaponski namotaj</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PTE_2_2</cim:IdentifiedObject.aliasName>
+        <cim:PowerTransformerEnd.b rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-05</cim:PowerTransformerEnd.b>
+        <cim:PowerTransformerEnd.b0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1e-05</cim:PowerTransformerEnd.b0>
+        <cim:PowerTransformerEnd.g rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3e-06</cim:PowerTransformerEnd.g>
+        <cim:PowerTransformerEnd.g0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-06</cim:PowerTransformerEnd.g0>
+        <cim:PowerTransformerEnd.phaseAngleClock rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</cim:PowerTransformerEnd.phaseAngleClock>
+        <cim:PowerTransformerEnd.r rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.05</cim:PowerTransformerEnd.r>
+        <cim:PowerTransformerEnd.r0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.06</cim:PowerTransformerEnd.r0>
+        <cim:PowerTransformerEnd.ratedS rdf:datatype="http://www.w3.org/2001/XMLSchema#float">40000000.0</cim:PowerTransformerEnd.ratedS>
+        <cim:PowerTransformerEnd.ratedU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">20000.0</cim:PowerTransformerEnd.ratedU>
+        <cim:PowerTransformerEnd.x rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.22</cim:PowerTransformerEnd.x>
+        <cim:PowerTransformerEnd.x0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.25</cim:PowerTransformerEnd.x0>
+        <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.Yn" />
+        <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#PT_2" />
+        <cim:TransformerEnd.Terminal rdf:resource="#T_2_2" />
+    </cim:PowerTransformerEnd>
+    <cim:RatioTapChanger rdf:ID="RTC_2">
+        <cim:IdentifiedObject.mRID>RTC_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Regulator TR2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Regulator odnosa na visokonaponskom namotaju</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>RTC_2</cim:IdentifiedObject.aliasName>
+        <cim:TapChanger.controlEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:TapChanger.controlEnabled>
+        <cim:TapChanger.highStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</cim:TapChanger.highStep>
+        <cim:TapChanger.initialDelay rdf:datatype="http://www.w3.org/2001/XMLSchema#float">10.0</cim:TapChanger.initialDelay>
+        <cim:TapChanger.lowStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-8</cim:TapChanger.lowStep>
+        <cim:TapChanger.ltcFlag rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:TapChanger.ltcFlag>
+        <cim:TapChanger.neutralStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:TapChanger.neutralStep>
+        <cim:TapChanger.neutralU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:TapChanger.neutralU>
+        <cim:TapChanger.normalStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:TapChanger.normalStep>
+        <cim:TapChanger.subsequentDelay rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</cim:TapChanger.subsequentDelay>
+        <cim:TapChanger.step rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</cim:TapChanger.step>
+        <cim:RatioTapChanger.stepVoltageIncrement rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.25</cim:RatioTapChanger.stepVoltageIncrement>
+        <cim:RatioTapChanger.tculControlMode rdf:resource="http://iec.ch/TC57/CIM100#TransformerControlMode.volt" />
+        <cim:RatioTapChanger.TransformerEnd rdf:resource="#PTE_2_1" />
+    </cim:RatioTapChanger>
+    <cim:PowerTransformer rdf:ID="PT_3">
+        <cim:IdentifiedObject.mRID>PT_3</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Transformator 3</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Dvonamotajni energetski transformator</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PT_3</cim:IdentifiedObject.aliasName>
+        <cim:Equipment.normallyInService rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.normallyInService>
+        <cim:Equipment.inService rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.inService>
+        <cim:Equipment.aggregate rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</cim:Equipment.aggregate>
+        <cim:Equipment.networkAnalysisEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.networkAnalysisEnabled>
+        <cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#float">245.0</cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent>
+        <cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage>
+        <cim:PowerTransformer.beforeShortCircuitAnglePf rdf:datatype="http://www.w3.org/2001/XMLSchema#float">18.0</cim:PowerTransformer.beforeShortCircuitAnglePf>
+        <cim:PowerTransformer.highSideMinOperatingU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">105000.0</cim:PowerTransformer.highSideMinOperatingU>
+        <cim:PowerTransformer.isPartOfGeneratorUnit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</cim:PowerTransformer.isPartOfGeneratorUnit>
+        <cim:PowerTransformer.operationalValuesConsidered rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:PowerTransformer.operationalValuesConsidered>
+        <cim:PowerTransformer.vectorGroup>Dyn11</cim:PowerTransformer.vectorGroup>
+    </cim:PowerTransformer>
+    <cim:Terminal rdf:ID="T_3_1">
+        <cim:IdentifiedObject.mRID>T_3_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal TR3/1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Priključak namotaja</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>T_3_1</cim:IdentifiedObject.aliasName>
+        <cim:ACDCTerminal.connected rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:ACDCTerminal.connected>
+        <cim:ACDCTerminal.sequenceNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</cim:ACDCTerminal.sequenceNumber>
+        <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+        <cim:Terminal.ConductingEquipment rdf:resource="#PT_3" />
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_3" />
+    </cim:Terminal>
+    <cim:PowerTransformerEnd rdf:ID="PTE_3_1">
+        <cim:IdentifiedObject.mRID>PTE_3_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Namotaj TR3/1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Visokonaponski namotaj</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PTE_3_1</cim:IdentifiedObject.aliasName>
+        <cim:PowerTransformerEnd.b rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-05</cim:PowerTransformerEnd.b>
+        <cim:PowerTransformerEnd.b0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1e-05</cim:PowerTransformerEnd.b0>
+        <cim:PowerTransformerEnd.g rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3e-06</cim:PowerTransformerEnd.g>
+        <cim:PowerTransformerEnd.g0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-06</cim:PowerTransformerEnd.g0>
+        <cim:PowerTransformerEnd.phaseAngleClock rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:PowerTransformerEnd.phaseAngleClock>
+        <cim:PowerTransformerEnd.r rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.7</cim:PowerTransformerEnd.r>
+        <cim:PowerTransformerEnd.r0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.8</cim:PowerTransformerEnd.r0>
+        <cim:PowerTransformerEnd.ratedS rdf:datatype="http://www.w3.org/2001/XMLSchema#float">40000000.0</cim:PowerTransformerEnd.ratedS>
+        <cim:PowerTransformerEnd.ratedU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:PowerTransformerEnd.ratedU>
+        <cim:PowerTransformerEnd.x rdf:datatype="http://www.w3.org/2001/XMLSchema#float">6.7</cim:PowerTransformerEnd.x>
+        <cim:PowerTransformerEnd.x0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">7.2</cim:PowerTransformerEnd.x0>
+        <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.D" />
+        <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#PT_3" />
+        <cim:TransformerEnd.Terminal rdf:resource="#T_3_1" />
+    </cim:PowerTransformerEnd>
+    <cim:Terminal rdf:ID="T_3_2">
+        <cim:IdentifiedObject.mRID>T_3_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal TR3/2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Priključak namotaja</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>T_3_2</cim:IdentifiedObject.aliasName>
+        <cim:ACDCTerminal.connected rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:ACDCTerminal.connected>
+        <cim:ACDCTerminal.sequenceNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</cim:ACDCTerminal.sequenceNumber>
+        <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+        <cim:Terminal.ConductingEquipment rdf:resource="#PT_3" />
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_4" />
+    </cim:Terminal>
+    <cim:PowerTransformerEnd rdf:ID="PTE_3_2">
+        <cim:IdentifiedObject.mRID>PTE_3_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Namotaj TR3/2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Niskonaponski namotaj</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PTE_3_2</cim:IdentifiedObject.aliasName>
+        <cim:PowerTransformerEnd.b rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-05</cim:PowerTransformerEnd.b>
+        <cim:PowerTransformerEnd.b0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1e-05</cim:PowerTransformerEnd.b0>
+        <cim:PowerTransformerEnd.g rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3e-06</cim:PowerTransformerEnd.g>
+        <cim:PowerTransformerEnd.g0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-06</cim:PowerTransformerEnd.g0>
+        <cim:PowerTransformerEnd.phaseAngleClock rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</cim:PowerTransformerEnd.phaseAngleClock>
+        <cim:PowerTransformerEnd.r rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.05</cim:PowerTransformerEnd.r>
+        <cim:PowerTransformerEnd.r0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.06</cim:PowerTransformerEnd.r0>
+        <cim:PowerTransformerEnd.ratedS rdf:datatype="http://www.w3.org/2001/XMLSchema#float">40000000.0</cim:PowerTransformerEnd.ratedS>
+        <cim:PowerTransformerEnd.ratedU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">20000.0</cim:PowerTransformerEnd.ratedU>
+        <cim:PowerTransformerEnd.x rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.22</cim:PowerTransformerEnd.x>
+        <cim:PowerTransformerEnd.x0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.25</cim:PowerTransformerEnd.x0>
+        <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.Yn" />
+        <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#PT_3" />
+        <cim:TransformerEnd.Terminal rdf:resource="#T_3_2" />
+    </cim:PowerTransformerEnd>
+    <cim:RatioTapChanger rdf:ID="RTC_3">
+        <cim:IdentifiedObject.mRID>RTC_3</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Regulator TR3</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Regulator odnosa na visokonaponskom namotaju</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>RTC_3</cim:IdentifiedObject.aliasName>
+        <cim:TapChanger.controlEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:TapChanger.controlEnabled>
+        <cim:TapChanger.highStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</cim:TapChanger.highStep>
+        <cim:TapChanger.initialDelay rdf:datatype="http://www.w3.org/2001/XMLSchema#float">10.0</cim:TapChanger.initialDelay>
+        <cim:TapChanger.lowStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-8</cim:TapChanger.lowStep>
+        <cim:TapChanger.ltcFlag rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:TapChanger.ltcFlag>
+        <cim:TapChanger.neutralStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:TapChanger.neutralStep>
+        <cim:TapChanger.neutralU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:TapChanger.neutralU>
+        <cim:TapChanger.normalStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:TapChanger.normalStep>
+        <cim:TapChanger.subsequentDelay rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</cim:TapChanger.subsequentDelay>
+        <cim:TapChanger.step rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.0</cim:TapChanger.step>
+        <cim:RatioTapChanger.stepVoltageIncrement rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.25</cim:RatioTapChanger.stepVoltageIncrement>
+        <cim:RatioTapChanger.tculControlMode rdf:resource="http://iec.ch/TC57/CIM100#TransformerControlMode.volt" />
+        <cim:RatioTapChanger.TransformerEnd rdf:resource="#PTE_3_1" />
+    </cim:RatioTapChanger>
+    <cim:PowerTransformer rdf:ID="PT_4">
+        <cim:IdentifiedObject.mRID>PT_4</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Transformator 4</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Dvonamotajni energetski transformator</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PT_4</cim:IdentifiedObject.aliasName>
+        <cim:Equipment.normallyInService rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.normallyInService>
+        <cim:Equipment.inService rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.inService>
+        <cim:Equipment.aggregate rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</cim:Equipment.aggregate>
+        <cim:Equipment.networkAnalysisEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:Equipment.networkAnalysisEnabled>
+        <cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#float">250.0</cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent>
+        <cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage>
+        <cim:PowerTransformer.beforeShortCircuitAnglePf rdf:datatype="http://www.w3.org/2001/XMLSchema#float">18.0</cim:PowerTransformer.beforeShortCircuitAnglePf>
+        <cim:PowerTransformer.highSideMinOperatingU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">105000.0</cim:PowerTransformer.highSideMinOperatingU>
+        <cim:PowerTransformer.isPartOfGeneratorUnit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</cim:PowerTransformer.isPartOfGeneratorUnit>
+        <cim:PowerTransformer.operationalValuesConsidered rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:PowerTransformer.operationalValuesConsidered>
+        <cim:PowerTransformer.vectorGroup>Dyn11</cim:PowerTransformer.vectorGroup>
+    </cim:PowerTransformer>
+    <cim:Terminal rdf:ID="T_4_1">
+        <cim:IdentifiedObject.mRID>T_4_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal TR4/1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Priključak namotaja</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>T_4_1</cim:IdentifiedObject.aliasName>
+        <cim:ACDCTerminal.connected rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:ACDCTerminal.connected>
+        <cim:ACDCTerminal.sequenceNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</cim:ACDCTerminal.sequenceNumber>
+        <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+        <cim:Terminal.ConductingEquipment rdf:resource="#PT_4" />
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_3" />
+    </cim:Terminal>
+    <cim:PowerTransformerEnd rdf:ID="PTE_4_1">
+        <cim:IdentifiedObject.mRID>PTE_4_1</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Namotaj TR4/1</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Visokonaponski namotaj</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PTE_4_1</cim:IdentifiedObject.aliasName>
+        <cim:PowerTransformerEnd.b rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-05</cim:PowerTransformerEnd.b>
+        <cim:PowerTransformerEnd.b0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1e-05</cim:PowerTransformerEnd.b0>
+        <cim:PowerTransformerEnd.g rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3e-06</cim:PowerTransformerEnd.g>
+        <cim:PowerTransformerEnd.g0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-06</cim:PowerTransformerEnd.g0>
+        <cim:PowerTransformerEnd.phaseAngleClock rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:PowerTransformerEnd.phaseAngleClock>
+        <cim:PowerTransformerEnd.r rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.7</cim:PowerTransformerEnd.r>
+        <cim:PowerTransformerEnd.r0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.8</cim:PowerTransformerEnd.r0>
+        <cim:PowerTransformerEnd.ratedS rdf:datatype="http://www.w3.org/2001/XMLSchema#float">40000000.0</cim:PowerTransformerEnd.ratedS>
+        <cim:PowerTransformerEnd.ratedU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:PowerTransformerEnd.ratedU>
+        <cim:PowerTransformerEnd.x rdf:datatype="http://www.w3.org/2001/XMLSchema#float">6.7</cim:PowerTransformerEnd.x>
+        <cim:PowerTransformerEnd.x0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">7.2</cim:PowerTransformerEnd.x0>
+        <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.D" />
+        <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#PT_4" />
+        <cim:TransformerEnd.Terminal rdf:resource="#T_4_1" />
+    </cim:PowerTransformerEnd>
+    <cim:Terminal rdf:ID="T_4_2">
+        <cim:IdentifiedObject.mRID>T_4_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Terminal TR4/2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Priključak namotaja</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>T_4_2</cim:IdentifiedObject.aliasName>
+        <cim:ACDCTerminal.connected rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:ACDCTerminal.connected>
+        <cim:ACDCTerminal.sequenceNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</cim:ACDCTerminal.sequenceNumber>
+        <cim:Terminal.phases rdf:resource="http://iec.ch/TC57/CIM100#PhaseCode.ABC" />
+        <cim:Terminal.ConductingEquipment rdf:resource="#PT_4" />
+        <cim:Terminal.ConnectivityNode rdf:resource="#CN_4" />
+    </cim:Terminal>
+    <cim:PowerTransformerEnd rdf:ID="PTE_4_2">
+        <cim:IdentifiedObject.mRID>PTE_4_2</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Namotaj TR4/2</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Niskonaponski namotaj</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>PTE_4_2</cim:IdentifiedObject.aliasName>
+        <cim:PowerTransformerEnd.b rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-05</cim:PowerTransformerEnd.b>
+        <cim:PowerTransformerEnd.b0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1e-05</cim:PowerTransformerEnd.b0>
+        <cim:PowerTransformerEnd.g rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3e-06</cim:PowerTransformerEnd.g>
+        <cim:PowerTransformerEnd.g0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2e-06</cim:PowerTransformerEnd.g0>
+        <cim:PowerTransformerEnd.phaseAngleClock rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</cim:PowerTransformerEnd.phaseAngleClock>
+        <cim:PowerTransformerEnd.r rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.05</cim:PowerTransformerEnd.r>
+        <cim:PowerTransformerEnd.r0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.06</cim:PowerTransformerEnd.r0>
+        <cim:PowerTransformerEnd.ratedS rdf:datatype="http://www.w3.org/2001/XMLSchema#float">40000000.0</cim:PowerTransformerEnd.ratedS>
+        <cim:PowerTransformerEnd.ratedU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">20000.0</cim:PowerTransformerEnd.ratedU>
+        <cim:PowerTransformerEnd.x rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.22</cim:PowerTransformerEnd.x>
+        <cim:PowerTransformerEnd.x0 rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.25</cim:PowerTransformerEnd.x0>
+        <cim:PowerTransformerEnd.connectionKind rdf:resource="http://iec.ch/TC57/CIM100#WindingConnection.Yn" />
+        <cim:PowerTransformerEnd.PowerTransformer rdf:resource="#PT_4" />
+        <cim:TransformerEnd.Terminal rdf:resource="#T_4_2" />
+    </cim:PowerTransformerEnd>
+    <cim:RatioTapChanger rdf:ID="RTC_4">
+        <cim:IdentifiedObject.mRID>RTC_4</cim:IdentifiedObject.mRID>
+        <cim:IdentifiedObject.name>Regulator TR4</cim:IdentifiedObject.name>
+        <cim:IdentifiedObject.description>Regulator odnosa na visokonaponskom namotaju</cim:IdentifiedObject.description>
+        <cim:IdentifiedObject.aliasName>RTC_4</cim:IdentifiedObject.aliasName>
+        <cim:TapChanger.controlEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:TapChanger.controlEnabled>
+        <cim:TapChanger.highStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</cim:TapChanger.highStep>
+        <cim:TapChanger.initialDelay rdf:datatype="http://www.w3.org/2001/XMLSchema#float">10.0</cim:TapChanger.initialDelay>
+        <cim:TapChanger.lowStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-8</cim:TapChanger.lowStep>
+        <cim:TapChanger.ltcFlag rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cim:TapChanger.ltcFlag>
+        <cim:TapChanger.neutralStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:TapChanger.neutralStep>
+        <cim:TapChanger.neutralU rdf:datatype="http://www.w3.org/2001/XMLSchema#float">110000.0</cim:TapChanger.neutralU>
+        <cim:TapChanger.normalStep rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</cim:TapChanger.normalStep>
+        <cim:TapChanger.subsequentDelay rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</cim:TapChanger.subsequentDelay>
+        <cim:TapChanger.step rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2.0</cim:TapChanger.step>
+        <cim:RatioTapChanger.stepVoltageIncrement rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.25</cim:RatioTapChanger.stepVoltageIncrement>
+        <cim:RatioTapChanger.tculControlMode rdf:resource="http://iec.ch/TC57/CIM100#TransformerControlMode.volt" />
+        <cim:RatioTapChanger.TransformerEnd rdf:resource="#PTE_4_1" />
+    </cim:RatioTapChanger>
+</rdf:RDF>

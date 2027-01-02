@@ -1,8 +1,8 @@
-# MPPM – FTN_6 (faza 2)
+# MPPM – FTN_6 (faza 3)
 
 Predmet: Modeli podataka u pametnim mrežama, 2026/27.
 
-Ovo je druga faza (približno 50% planiranog obima rada, **ne zvaničan obračun bodova**). Nastavlja se direktno na prethodnu verziju od 30%. Zadržana je originalna struktura: API rute, servisni sloj, RDF graf i perzistencija. U fazi 2 implementirane su četiri GDA metode i SPARQL servis.
+Ovo je treća faza (približno 70% planiranog obima rada, **ne zvaničan obračun bodova**). Nastavlja se direktno na verziju od 50% i uključuje sve funkcionalnosti prethodnih faza. U fazi 3 dodati su predefinisani SPARQL izveštaji, keširanje i SHACL validacija.
 
 ## Tema i profil
 
@@ -45,7 +45,10 @@ Primer: svaki Terminal referiše svoj ConductingEquipment (ovde PowerTransformer
 - Testni podaci: ukupno 28 mrežnih resursa (391 RDF trojka, uključujući metapodatke FullModel).
 - Četiri GDA metode: GetValues, GetExtentValues, GetRelatedValues i GetDescendentValues.
 - SPARQL SELECT/ASK nad lokalnim RDF grafom i paginacija rezultata.
-- Ukupno 14 automatizovanih testova (5 iz faze 1 i 9 iz faze 2).
+- Tri predefinisana SPARQL izveštaja, paginacija i keširanje po verziji modela.
+- SHACL pravila za svih pet konkretnih klasa, privremena validacija i trajno čuvanje oblika.
+- Primer ispravnog i neispravnog modela za demonstraciju SHACL-a.
+- Ukupno 24 automatizovana testa (5 iz faze 1, 9 iz faze 2 i 10 iz faze 3).
 
 ## Pokretanje na Windows-u
 
@@ -138,6 +141,53 @@ Rezultat se vraća u standardnom SPARQL Results JSON formatu; URI reference, dat
 - `tests/test_phase2.py` – novi testovi ruta i graničnih slučajeva.
 - `fixtures/queries/` – primeri SPARQL upita.
 
+## Demonstracija faze 3 kroz Swagger
+
+Učitaj profil i ispravan model kao u fazi 1.
+
+### Predefinisani izveštaji
+
+| HTTP zahtev | Očekivani rezultat |
+| --- | --- |
+| GET /reports | Spisak tri dostupna izveštaja |
+| GET /reports/type-counts | Pet konkretnih tipova i broj njihovih instanci (ukupno 28 resursa) |
+| GET /reports/duplicate-names | Prazna lista, jer su imena u osnovnom modelu različita |
+| GET /reports/children-counts | Četiri transformatora, svaki sa dva terminala i njihovim UID-ovima |
+
+Za demonstraciju duplikata učitaj `fixtures/FTN_6-model-duplicate-names.xml` kroz `POST /data`. Izveštaj `duplicate-names` sada prikazuje dva resursa PT_1 i PT_2 sa imenom Transformator 1. Ponovo učitaj osnovni model posle demonstracije.
+
+Parametri `limit` (1–1000) i `offset` omogućavaju paginaciju. Na primer:
+
+```text
+GET /reports/type-counts?limit=2&offset=2
+```
+
+Zaglavlje odgovora `X-Total-Count` sadrži ukupan broj redova pre paginacije. Izveštaji se računaju SPARQL upitima i keširaju u memoriji prema verziji modela i nazivu izveštaja. Prazni rezultati se takođe keširaju. Pri promeni ili ponovnom učitavanju modela ili profila keš se invalidira, čak i ako identifikator verzije ostane isti. Asocijacije zapisane u oba smera ne broje se dvaput.
+
+### SHACL validacija
+
+Datoteka `fixtures/FTN_6-shapes.ttl` sadrži NodeShape pravila za ConnectivityNode, Terminal, PowerTransformer, PowerTransformerEnd i RatioTapChanger, uključujući nasleđena svojstva. Proveravaju se datatipovi, kardinaliteti, dozvoljene enumeracije, ciljne klase asocijacija i dodatni domenski uslovi. Asocijacije mogu biti zapisane direktno ili inverzno.
+
+1. Učitaj `fixtures/FTN_6-model.xml` preko `POST /data`.
+2. Na `POST /validation` priloži `FTN_6-shapes.ttl`. Očekuje se `"conforms": true` i tekst izveštaja.
+3. Na `POST /validation/shapes` priloži isti Turtle fajl. Validni SHACL oblici čuvaju se kao `storage/shapes.ttl` i učitavaju pri sledećem pokretanju aplikacije. Neispravni SHACL oblici se odbijaju; prethodno sačuvane oblike ne menjaju.
+4. Učitaj `FTN_6-model-invalid-shacl.xml` preko `POST /data`.
+5. Ponovi `POST /validation` sa SHACL fajlom. Očekuje se `"conforms": false` i dva prekršaja: PT_1 nema ime i PTE_1_1 ima negativnu nazivnu voltažu (ratedU).
+6. Ponovo učitaj ispravan model posle demonstracije.
+
+`POST /validation` koristi privremene SHACL oblike bez menjanja sačuvanog modela ili oblika. `POST /validation/shapes` može da sačuva sintaksički i semantički valjane oblike i kada sam model ne prolazi njihovu validaciju. Puno učitavanje modela na `POST /data` i dalje proverava RDFS profil; SHACL se u ovoj fazi pokreće eksplicitno preko validacionih ruta.
+
+**Dodatna domenska pravila:** osim kardinaliteta radnog RDFS profila, za demonstraciju se zahteva mRID i ime, povezanost, redni broj, faze i čvor terminala, transformator i terminal kraja transformatora, njegova ratedS, ratedU i connectionKind, kao i lowStep, highStep, neutralStep i stepVoltageIncrement regulatora. Nazivna snaga, nazivni napon i korak napona moraju biti pozitivni, a lowStep ≤ neutralStep ≤ highStep. Ova dodatna pravila su radne pretpostavke za demonstraciju SHACL validacije, a ne tvrdnja da su sva ta svojstva obavezna u zvaničnom CIM profilu.
+
+### Fajlovi dodati ili izmenjeni u fazi 3
+
+- `application/services/report_service.py` – tri SPARQL izveštaja.
+- `application/reports_cache.py` i `application/store.py` – keširanje, invalidacija i čuvanje oblika.
+- `application/services/validation_service.py` i `application/shacl_validator/shacl_validator.py` – validacija modela i oblika.
+- `fixtures/FTN_6-shapes.ttl` – SHACL oblici.
+- `fixtures/FTN_6-model-invalid-shacl.xml` i `fixtures/FTN_6-model-duplicate-names.xml` – demonstracioni modeli.
+- `tests/test_phase3.py` – deset novih automatizovanih testova.
+
 ## Kako prolazi zahtev kroz kod
 
 `POST /data` → `api/routes/data_routes.py` → `application/services/data_service.py` → parsiranje u privremeni RDF graf → tipizacija i provera profila → `application/store.py` → JSON odgovor.
@@ -157,16 +207,14 @@ Iz istog direktorijuma:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Testiraju se sve funkcionalnosti prethodne faze, četiri GDA metode, filtriranje svojstava, ciklusi pri obilasku grafa, SPARQL SELECT/ASK, paginacija, i odbijanje nevalidnih i eksternih upita. Testovi koriste privremene direktorijume pa ne brišu stvarne podatke korisnika.
+Testiraju se sve funkcionalnosti prethodne faze, četiri GDA metode, filtriranje svojstava, ciklusi pri obilasku grafa, SPARQL SELECT/ASK, paginacija, i odbijanje nevalidnih i eksternih upita. U fazi 3 proveravaju se i sva tri izveštaja, paginacija, invalidacija keša, direktne i inverzne veze, privremena i trajna SHACL validacija, neispravni podaci i odbijanje neispravnih oblika. Svih 24 testa prolaze. Testovi koriste privremene direktorijume pa ne brišu stvarne podatke korisnika.
 
 Testirano na Python 3.12 uz Flask 3.1.3, APIFlask 3.1.3, RDFLib 7.6.0 i pySHACL 0.40.2. Postoje upozorenja o zastarelim internim RDFLib metodama u bibliotekama za TriG/N-Quads; ne blokiraju izvoz niti testove.
 
 ## Ostaje za narednu fazu
 
 - zvaničan Schema Composer eksport i verifikacija konačnog profila;
-- tri predefinisana izveštaja, finalizacija keširanja i paginacije;
-- SHACL oblici i validacija;
-- primeri ispravnog i neispravnog modela razlika, primena, istorija i reverse;
+- primeri ispravnog i neispravnog modela razlika, primena, SHACL validacija promena, istorija i reverse;
 - Windows mppm.exe preko PyInstaller-a;
 - opciono: GUI sa prikazom grafa i API akcijama za viši broj bodova.
 

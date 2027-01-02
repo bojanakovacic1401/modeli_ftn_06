@@ -1,0 +1,412 @@
+# FTN_6 SHACL shapes — one NodeShape for each concrete class.
+# CIM multiplicities are preserved; minima for essential demo fields and
+# positive rated quantities are additional FTN_6 validation rules.
+# Both physical directions of paired CIM associations are accepted.
+@prefix cim: <http://iec.ch/TC57/CIM100#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ftn: <http://example.org/ftn6/shapes#> .
+
+ftn:ConnectivityNodeShape a sh:NodeShape ;
+    sh:targetClass cim:ConnectivityNode ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:ConnectivityNode.Terminals [ sh:inversePath cim:Terminal.ConnectivityNode ] ) ] ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:Terminal
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.aliasName ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.description ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.mRID ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+ftn:PowerTransformerShape a sh:NodeShape ;
+    sh:targetClass cim:PowerTransformer ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:ConductingEquipment.Terminals [ sh:inversePath cim:Terminal.ConductingEquipment ] ) ] ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:Terminal
+    ] ;
+    sh:property [
+        sh:path cim:Equipment.aggregate ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:Equipment.inService ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:Equipment.networkAnalysisEnabled ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:Equipment.normallyInService ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.aliasName ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.description ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.mRID ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:PowerTransformer.PowerTransformerEnd [ sh:inversePath cim:PowerTransformerEnd.PowerTransformer ] ) ] ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:PowerTransformerEnd
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformer.beforeShCircuitHighestOperatingCurrent ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformer.beforeShCircuitHighestOperatingVoltage ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformer.beforeShortCircuitAnglePf ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformer.highSideMinOperatingU ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformer.isPartOfGeneratorUnit ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformer.operationalValuesConsidered ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformer.vectorGroup ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] .
+
+ftn:PowerTransformerEndShape a sh:NodeShape ;
+    sh:targetClass cim:PowerTransformerEnd ;
+    sh:property [
+        sh:path cim:IdentifiedObject.aliasName ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.description ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.mRID ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:PowerTransformerEnd.PowerTransformer [ sh:inversePath cim:PowerTransformer.PowerTransformerEnd ] ) ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:PowerTransformer
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.b ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.b0 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.connectionKind ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:in ( cim:WindingConnection.A cim:WindingConnection.D cim:WindingConnection.I cim:WindingConnection.Y cim:WindingConnection.Yn cim:WindingConnection.Z cim:WindingConnection.Zn )
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.g ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.g0 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.phaseAngleClock ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.r ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.r0 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.ratedS ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float ;
+        sh:minExclusive 0
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.ratedU ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float ;
+        sh:minExclusive 0
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.x ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:PowerTransformerEnd.x0 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:TransformerEnd.RatioTapChanger [ sh:inversePath cim:RatioTapChanger.TransformerEnd ] ) ] ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:RatioTapChanger
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:TransformerEnd.Terminal [ sh:inversePath cim:Terminal.TransformerEnd ] ) ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:Terminal
+    ] .
+
+ftn:RatioTapChangerShape a sh:NodeShape ;
+    sh:targetClass cim:RatioTapChanger ;
+    sh:property [
+        sh:path cim:IdentifiedObject.aliasName ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.description ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.mRID ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:RatioTapChanger.TransformerEnd [ sh:inversePath cim:TransformerEnd.RatioTapChanger ] ) ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:PowerTransformerEnd
+    ] ;
+    sh:property [
+        sh:path cim:RatioTapChanger.stepVoltageIncrement ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float ;
+        sh:minExclusive 0
+    ] ;
+    sh:property [
+        sh:path cim:RatioTapChanger.tculControlMode ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:in ( cim:TransformerControlMode.reactive cim:TransformerControlMode.volt )
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.controlEnabled ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.highStep ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.initialDelay ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.lowStep ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:lessThanOrEquals cim:TapChanger.neutralStep
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.ltcFlag ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.neutralStep ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:lessThanOrEquals cim:TapChanger.highStep
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.neutralU ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.normalStep ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.step ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] ;
+    sh:property [
+        sh:path cim:TapChanger.subsequentDelay ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:float
+    ] .
+
+ftn:TerminalShape a sh:NodeShape ;
+    sh:targetClass cim:Terminal ;
+    sh:property [
+        sh:path cim:ACDCTerminal.connected ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path cim:ACDCTerminal.sequenceNumber ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.aliasName ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.description ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.mRID ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path cim:IdentifiedObject.name ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:Terminal.ConductingEquipment [ sh:inversePath cim:ConductingEquipment.Terminals ] ) ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:PowerTransformer
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:Terminal.ConnectivityNode [ sh:inversePath cim:ConnectivityNode.Terminals ] ) ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:ConnectivityNode
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( cim:Terminal.TransformerEnd [ sh:inversePath cim:TransformerEnd.Terminal ] ) ] ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:PowerTransformerEnd
+    ] ;
+    sh:property [
+        sh:path cim:Terminal.phases ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:in ( cim:PhaseCode.A cim:PhaseCode.AB cim:PhaseCode.ABC cim:PhaseCode.ABCN cim:PhaseCode.ABN cim:PhaseCode.AC cim:PhaseCode.ACN cim:PhaseCode.AN cim:PhaseCode.B cim:PhaseCode.BC cim:PhaseCode.BCN cim:PhaseCode.BN cim:PhaseCode.C cim:PhaseCode.CN cim:PhaseCode.N cim:PhaseCode.X cim:PhaseCode.XN cim:PhaseCode.XY cim:PhaseCode.XYN cim:PhaseCode.none cim:PhaseCode.s1 cim:PhaseCode.s12 cim:PhaseCode.s12N cim:PhaseCode.s1N cim:PhaseCode.s2 cim:PhaseCode.s2N )
+    ] .
